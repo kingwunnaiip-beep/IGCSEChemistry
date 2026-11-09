@@ -3484,6 +3484,441 @@ const questions = [
     "correct": "D",
     "answer": "D. It turns universal indicator orange.",
     "explanation": "<p class=\"definition\"><strong>Ethanoic acid can turn universal indicator orange, showing an acidic solution.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>Ethanoic acid is a weak acid, so it partially ionises in water, but can still react with reactive metals such as magnesium.</li><li>Oxidation of ethanol to ethanoic acid typically uses an oxidising agent such as acidified potassium manganate(VII), not sodium carbonate.</li><li>Ethanoic acid reacts with an alcohol to form an ester; ester hydrolysis uses water, with acidic or alkaline conditions.</li><li>An acidic ethanoic acid solution can give an orange universal-indicator colour.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q142-explanation-visual.svg\" alt=\"Concept diagram illustrating the chemistry for question 142\" loading=\"lazy\" decoding=\"async\"><figcaption>The precise indicator colour depends on concentration; orange is the intended answer.</figcaption></figure><h3>Why each option is correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Incorrect: even a weak acid reacts with magnesium.</li><li><strong>B.</strong> Incorrect: sodium carbonate is not the oxidising reagent.</li><li><strong>C.</strong> Incorrect: the stated direction and reagent are wrong for ester chemistry.</li><li><strong>D.</strong> Correct: an acidic solution can turn universal indicator orange.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> Weak acids partially ionise but still show acidic reactions.</p>"
+  },
+  {
+    "paperNumber": 143,
+    "sourceNumber": 23,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Acids and Bases · Oxides",
+    "title": "Four oxides are listed.",
+    "context": "<ul class=\"exam-question-bullets\"><li>calcium oxide</li><li>copper(II) oxide</li><li>sulfur dioxide</li><li>zinc oxide</li></ul><p class=\"exam-question-line\">Which statement about these oxides is correct?</p>",
+    "legend": "Select one answer",
+    "options": [
+      "All of them contain oxide ions.",
+      "Only three of them are reduced by carbon to give a metal.",
+      "Only two of them react with aqueous NaOH to give a salt.",
+      "Only one of them will give a colour in the flame test."
+    ],
+    "correct": "C",
+    "answer": "C. Only two of them react with aqueous NaOH to give a salt.",
+    "explanation": "<p class=\"definition\"><strong>Only sulfur dioxide and zinc oxide react with aqueous sodium hydroxide to form salts.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>Calcium oxide and copper(II) oxide are basic metal oxides; they do not react with alkali in the usual acid–base manner.</li><li>Sulfur dioxide is an acidic oxide and reacts with NaOH, forming sodium sulfite and water.</li><li>Zinc oxide is amphoteric: it reacts with both acids and strong alkalis.</li><li>Thus exactly two oxides, SO₂ and ZnO, can react with aqueous NaOH to give salts.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q143-explanation-visual.svg\" alt=\"Chemistry concept drawing for Question 143\" loading=\"lazy\" decoding=\"async\"><figcaption>Concept diagram for revision.</figcaption></figure><h3>Why the options are correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Incorrect: covalent SO₂ has molecules rather than discrete O²⁻ ions.</li><li><strong>B.</strong> Incorrect: carbon cannot readily extract calcium metal from CaO, and SO₂ does not give a metal.</li><li><strong>C.</strong> Correct: SO₂ (acidic) and ZnO (amphoteric) can form salts with NaOH.</li><li><strong>D.</strong> Incorrect: both calcium and copper compounds can show characteristic flame colours under suitable tests.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> Acidic and amphoteric oxides react with alkalis; basic oxides normally do not.</p>"
+  },
+  {
+    "paperNumber": 144,
+    "sourceNumber": 24,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Salts · Solubility rules",
+    "title": "Which salt is insoluble in water?",
+    "context": "",
+    "legend": "Select one answer",
+    "options": [
+      "barium sulfate",
+      "lead(II) nitrate",
+      "magnesium chloride",
+      "sodium carbonate"
+    ],
+    "correct": "A",
+    "answer": "A. barium sulfate",
+    "explanation": "<p class=\"definition\"><strong>Barium sulfate, BaSO₄, is insoluble in water.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>Most sulfates dissolve in water, but barium sulfate is an important insoluble exception.</li><li>All common nitrates, including lead(II) nitrate, are soluble.</li><li>Most chlorides dissolve in water, including magnesium chloride.</li><li>All sodium salts are soluble, including sodium carbonate.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q144-explanation-visual.svg\" alt=\"Chemistry concept drawing for Question 144\" loading=\"lazy\" decoding=\"async\"><figcaption>Concept diagram for revision.</figcaption></figure><h3>Why the options are correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Correct: BaSO₄ is an insoluble salt and forms a white precipitate.</li><li><strong>B.</strong> Incorrect: all nitrates are soluble.</li><li><strong>C.</strong> Incorrect: MgCl₂ is soluble.</li><li><strong>D.</strong> Incorrect: sodium salts are soluble.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> Remember the sulfate exception: barium sulfate is insoluble.</p>"
+  },
+  {
+    "paperNumber": 145,
+    "sourceNumber": 25,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Periodic Table · Noble gases",
+    "title": "The noble gases are in Group VIII of the Periodic Table.",
+    "context": "<p class=\"exam-question-line\">Some properties of the first four noble gases are shown.</p><div class=\"exam-data-table-wrap\"><table class=\"exam-data-table\"><thead><tr><th>noble gas</th><th>boiling point / °C</th><th>density in g/dm<sup>3</sup></th></tr></thead><tbody><tr><td>helium</td><td>−267</td><td>0.179</td></tr><tr><td>neon</td><td>−246</td><td>0.900</td></tr><tr><td>argon</td><td>−186</td><td>1.782</td></tr><tr><td>krypton</td><td>−152</td><td>3.708</td></tr></tbody></table></div><p class=\"exam-question-line\">Which row identifies the trends in boiling point and in density as Group VIII is descended?</p>",
+    "legend": "Select one answer",
+    "options": [
+      "decreasing; increasing",
+      "increasing; increasing",
+      "decreasing; decreasing",
+      "increasing; decreasing"
+    ],
+    "correct": "B",
+    "answer": "B. increasing; increasing",
+    "explanation": "<p class=\"definition\"><strong>Both boiling point and density increase down Group VIII.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>Read the boiling points in order: −267 → −246 → −186 → −152 °C. These values increase (become less negative).</li><li>Read the densities: 0.179 → 0.900 → 1.782 → 3.708 g/dm³. These also increase.</li><li>Moving down the group, atoms get larger and more polarisable, so attractions increase and boiling points rise.</li><li>Therefore the correct row is increasing / increasing.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q145-explanation-visual.svg\" alt=\"Chemistry concept drawing for Question 145\" loading=\"lazy\" decoding=\"async\"><figcaption>Concept diagram for revision.</figcaption></figure><h3>Why the options are correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Incorrect: the boiling points actually increase.</li><li><strong>B.</strong> Correct: both trends increase down Group VIII.</li><li><strong>C.</strong> Incorrect: both quantities do not decrease.</li><li><strong>D.</strong> Incorrect: density increases, not decreases.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> Do not confuse “more negative” with “higher”: −152 °C is higher than −267 °C.</p>",
+    "tableHeaders": [
+      "boiling point / °C",
+      "density in g/dm<sup>3</sup>"
+    ],
+    "tableRows": [
+      [
+        "decreasing",
+        "increasing"
+      ],
+      [
+        "increasing",
+        "increasing"
+      ],
+      [
+        "decreasing",
+        "decreasing"
+      ],
+      [
+        "increasing",
+        "decreasing"
+      ]
+    ]
+  },
+  {
+    "paperNumber": 146,
+    "sourceNumber": 26,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Structure · Conductivity",
+    "title": "The table shows some physical properties of four different substances.",
+    "context": "<p class=\"exam-question-line\">Which row describes the properties of a non-metallic element?</p>",
+    "legend": "Select one answer",
+    "options": [
+      "63 °C; good; good",
+      "119 °C; poor; poor",
+      "659 °C; good; good",
+      "808 °C; poor; good"
+    ],
+    "correct": "B",
+    "answer": "B. 119 °C; poor; poor",
+    "explanation": "<p class=\"definition\"><strong>The substance melting at 119 °C and conducting poorly as both solid and liquid is consistent with sulfur, a non-metal.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>Metals usually conduct electricity when solid and molten because electrons are mobile in their structures.</li><li>An ionic compound does not conduct when solid, but conducts when molten as the ions become mobile.</li><li>Many simple molecular non-metals conduct poorly in both states.</li><li>The melting point near 119 °C and poor/poor pattern identifies row B.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q146-explanation-visual.svg\" alt=\"Chemistry concept drawing for Question 146\" loading=\"lazy\" decoding=\"async\"><figcaption>Concept diagram for revision.</figcaption></figure><h3>Why the options are correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Incorrect: good conductivity in both states suggests a metal.</li><li><strong>B.</strong> Correct: low melting point and poor conductivity in both states fit a non-metal like sulfur.</li><li><strong>C.</strong> Incorrect: good conductivity both solid and molten suggests a metal.</li><li><strong>D.</strong> Incorrect: poor when solid but good when molten is typical for an ionic compound.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> Conductivity distinguishes metallic, ionic and simple molecular non-metallic structures.</p>",
+    "tableHeaders": [
+      "melting point / °C",
+      "conductivity when solid",
+      "conductivity when melted"
+    ],
+    "tableRows": [
+      [
+        "63",
+        "good",
+        "good"
+      ],
+      [
+        "119",
+        "poor",
+        "poor"
+      ],
+      [
+        "659",
+        "good",
+        "good"
+      ],
+      [
+        "808",
+        "poor",
+        "good"
+      ]
+    ]
+  },
+  {
+    "paperNumber": 147,
+    "sourceNumber": 27,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Metals · Properties of aluminium",
+    "title": "Which properties of aluminium make it useful in the manufacture of aircraft bodies?",
+    "context": "<ol class=\"source-statements\"><li>It has good electrical conductivity.</li><li>It is resistant to corrosion.</li><li>It has a low density.</li></ol>",
+    "legend": "Select one answer",
+    "options": [
+      "1, 2 and 3",
+      "1 and 2 only",
+      "1 and 3 only",
+      "2 and 3 only"
+    ],
+    "correct": "D",
+    "answer": "D. 2 and 3 only",
+    "explanation": "<p class=\"definition\"><strong>Aluminium has a low density and resists corrosion, which are useful properties for aircraft bodies.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>Aircraft structures need to be light so that they use less energy in flight; aluminium has a low density.</li><li>Aluminium rapidly forms a protective aluminium oxide coating, which makes it corrosion-resistant.</li><li>Electrical conductivity is not the key reason aluminium is chosen for an aircraft body.</li><li>The necessary properties are therefore 2 and 3.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q147-explanation-visual.svg\" alt=\"Chemistry concept drawing for Question 147\" loading=\"lazy\" decoding=\"async\"><figcaption>Concept diagram for revision.</figcaption></figure><h3>Why the options are correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Incorrect: statement 1 is true as a property but not a relevant reason for this particular use.</li><li><strong>B.</strong> Incorrect: low density (3) is important too.</li><li><strong>C.</strong> Incorrect: corrosion resistance (2) is important too.</li><li><strong>D.</strong> Correct: resistance to corrosion and low density.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> For a use question, identify which properties matter to that specific application.</p>"
+  },
+  {
+    "paperNumber": 148,
+    "sourceNumber": 28,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Metals · Displacement reactions",
+    "title": "Four mixtures are listed.",
+    "context": "<ol class=\"source-statements\"><li>Cu<sup>2+</sup>(aq) + Ag(s)</li><li>Zn(s) + Fe<sup>2+</sup>(aq)</li><li>Cu<sup>2+</sup>(aq) + Mg(s)</li><li>Cu(s) + Ag<sup>+</sup>(aq)</li></ol><p class=\"exam-question-line\">Which mixtures would lead to a reaction?</p>",
+    "legend": "Select one answer",
+    "options": [
+      "1, 2 and 3",
+      "1 and 3 only",
+      "2, 3 and 4",
+      "2 and 4 only"
+    ],
+    "correct": "C",
+    "answer": "C. 2, 3 and 4",
+    "explanation": "<p class=\"definition\"><strong>Mixtures 2, 3 and 4 react because a more reactive metal displaces ions of a less reactive metal.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>Silver is less reactive than copper, so Ag(s) cannot displace Cu²⁺ in mixture 1.</li><li>Zinc is more reactive than iron, so Zn displaces Fe²⁺ in mixture 2.</li><li>Magnesium is more reactive than copper, so Mg displaces Cu²⁺ in mixture 3.</li><li>Copper is more reactive than silver, so Cu displaces Ag⁺ in mixture 4.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q148-explanation-visual.svg\" alt=\"Chemistry concept drawing for Question 148\" loading=\"lazy\" decoding=\"async\"><figcaption>Concept diagram for revision.</figcaption></figure><h3>Why the options are correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Incorrect: mixture 1 does not react.</li><li><strong>B.</strong> Incorrect: mixture 4 also reacts.</li><li><strong>C.</strong> Correct: mixtures 2, 3 and 4 react.</li><li><strong>D.</strong> Incorrect: mixture 3 also reacts.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> Use the reactivity series: Mg > Zn > Fe > Cu > Ag.</p>"
+  },
+  {
+    "paperNumber": 149,
+    "sourceNumber": 29,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Qualitative analysis · Test for water",
+    "title": "A blue anhydrous substance is used to test for the presence of water.",
+    "context": "<p class=\"exam-question-line\">When water is added to this substance, it changes colour.</p><p class=\"exam-question-line\">What is the anhydrous substance and what is its colour after the addition of water?</p>",
+    "legend": "Select one answer",
+    "options": [
+      "cobalt(II) chloride; pink",
+      "cobalt(II) chloride; white",
+      "copper(II) sulfate; pink",
+      "copper(II) sulfate; white"
+    ],
+    "correct": "A",
+    "answer": "A. cobalt(II) chloride; pink",
+    "explanation": "<p class=\"definition\"><strong>Anhydrous cobalt(II) chloride is blue and becomes pink when water is added.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>Anhydrous cobalt(II) chloride is the blue water-testing substance mentioned in the question.</li><li>When it becomes hydrated it changes to pink.</li><li>Anhydrous copper(II) sulfate is white before water is added and turns blue when hydrated.</li><li>Therefore the correct choice is cobalt(II) chloride / pink.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q149-explanation-visual.svg\" alt=\"Chemistry concept drawing for Question 149\" loading=\"lazy\" decoding=\"async\"><figcaption>Concept diagram for revision.</figcaption></figure><h3>Why the options are correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Correct: blue cobalt(II) chloride turns pink on hydration.</li><li><strong>B.</strong> Incorrect: the hydrated cobalt chloride is pink, not white.</li><li><strong>C.</strong> Incorrect: anhydrous copper(II) sulfate starts white, not blue.</li><li><strong>D.</strong> Incorrect: hydrated copper(II) sulfate becomes blue, not white.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> Cobalt chloride: blue → pink. Copper(II) sulfate: white → blue.</p>",
+    "tableHeaders": [
+      "anhydrous substance",
+      "colour after addition of water"
+    ],
+    "tableRows": [
+      [
+        "cobalt(II) chloride",
+        "pink"
+      ],
+      [
+        "cobalt(II) chloride",
+        "white"
+      ],
+      [
+        "copper(II) sulfate",
+        "pink"
+      ],
+      [
+        "copper(II) sulfate",
+        "white"
+      ]
+    ]
+  },
+  {
+    "paperNumber": 150,
+    "sourceNumber": 30,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Air and Water · Composition of air",
+    "title": "Which gas is found in clean, dry air?",
+    "context": "",
+    "legend": "Select one answer",
+    "options": [
+      "carbon monoxide",
+      "carbon dioxide",
+      "nitrogen dioxide",
+      "sulfur dioxide"
+    ],
+    "correct": "B",
+    "answer": "B. carbon dioxide",
+    "explanation": "<p class=\"definition\"><strong>Carbon dioxide is a normal trace component of clean, dry air.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>Clean, dry air contains mainly nitrogen and oxygen, with argon and a small proportion of carbon dioxide.</li><li>Carbon monoxide is generally a pollutant produced by incomplete combustion.</li><li>Nitrogen dioxide and sulfur dioxide are air pollutants, not normal significant constituents of clean, dry air.</li><li>Therefore choose carbon dioxide.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q150-explanation-visual.svg\" alt=\"Chemistry concept drawing for Question 150\" loading=\"lazy\" decoding=\"async\"><figcaption>Concept diagram for revision.</figcaption></figure><h3>Why the options are correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Incorrect: CO is a toxic pollutant associated with incomplete combustion.</li><li><strong>B.</strong> Correct: CO₂ occurs naturally in clean, dry air.</li><li><strong>C.</strong> Incorrect: NO₂ is a pollutant.</li><li><strong>D.</strong> Incorrect: SO₂ is a pollutant.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> Do not confuse carbon dioxide (natural atmospheric component) with carbon monoxide (toxic pollutant).</p>"
+  },
+  {
+    "paperNumber": 151,
+    "sourceNumber": 31,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Atmosphere · Greenhouse effect",
+    "title": "Which statement describes how the C–H bonds in methane gas in the atmosphere contribute to global warming?",
+    "context": "",
+    "legend": "Select one answer",
+    "options": [
+      "They absorb thermal energy from the Sun and emit some of this energy into space.",
+      "They absorb thermal energy from the Sun and emit all of this energy towards the Earth.",
+      "They absorb thermal energy from the Earth and emit all of this energy towards the Earth.",
+      "They absorb thermal energy from the Earth and emit some of this energy towards the Earth."
+    ],
+    "correct": "D",
+    "answer": "D. They absorb thermal energy from the Earth and emit some of this energy towards the Earth.",
+    "explanation": "<p class=\"definition\"><strong>Methane absorbs infrared (thermal) radiation emitted by the Earth and re-emits some of that energy towards the Earth.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>Sunlight warms Earth’s surface, and the warm surface emits infrared radiation.</li><li>Vibrational modes involving C–H bonds in methane absorb some of this outgoing infrared radiation.</li><li>Methane then emits infrared radiation in multiple directions, including back towards Earth.</li><li>This reduces the escape of thermal energy and contributes to global warming.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q151-explanation-visual.svg\" alt=\"Chemistry concept drawing for Question 151\" loading=\"lazy\" decoding=\"async\"><figcaption>Concept diagram for revision.</figcaption></figure><h3>Why the options are correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Incorrect: the key radiation absorbed is infrared emitted by Earth, not the main incoming solar radiation.</li><li><strong>B.</strong> Incorrect: it is not all emitted towards Earth, and Earth-emitted IR is central to the mechanism.</li><li><strong>C.</strong> Incorrect: methane emits in all directions, not only towards Earth.</li><li><strong>D.</strong> Correct: methane absorbs Earth’s IR and re-emits some downwards.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> Greenhouse gases absorb outgoing infrared radiation from Earth and re-emit it in all directions.</p>"
+  },
+  {
+    "paperNumber": 152,
+    "sourceNumber": 32,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Organic Chemistry · Homologous series",
+    "title": "The formulas of three hydrocarbons are listed.",
+    "context": "<ol class=\"source-statements\"><li>CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>3</sub></li><li>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CHCH<sub>2</sub></li><li>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub></li></ol><p class=\"exam-question-line\">Which compounds are members of the same homologous series?</p>",
+    "legend": "Select one answer",
+    "options": [
+      "1, 2 and 3",
+      "1 and 2 only",
+      "1 and 3 only",
+      "2 and 3 only"
+    ],
+    "correct": "C",
+    "answer": "C. 1 and 3 only",
+    "explanation": "<p class=\"definition\"><strong>Compounds 1 and 3 are both alkanes, so they belong to the same homologous series.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>Compound 1 is a branched alkane (2-methylpropane) with only single bonds.</li><li>Compound 3 is pentane, also a saturated alkane.</li><li>Compound 2 is intended to represent an unsaturated pentene. The source screenshot omits the double-bond symbol; the unsaturated structure is CH₃CH₂CH₂CH=CH₂.</li><li>Alkanes share the general formula CₙH₂ₙ₊₂; therefore 1 and 3 form the correct pair.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q152-explain-concept.svg\" alt=\"Original chemistry concept teaching diagram\" loading=\"lazy\" decoding=\"async\"><figcaption>Chemistry concept diagram for revision.</figcaption></figure><h3>Why each option is correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Incorrect: 2 is an alkene, not an alkane.</li><li><strong>B.</strong> Incorrect: 2 belongs to a different homologous series.</li><li><strong>C.</strong> Correct: both are alkanes with only single C–C bonds.</li><li><strong>D.</strong> Incorrect: 2 and 3 belong to different homologous series.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> The defining feature of alkanes is carbon–carbon single bonds; alkenes contain C=C bonds.</p>"
+  },
+  {
+    "paperNumber": 153,
+    "sourceNumber": 33,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Organic Chemistry · Alcohol formulae",
+    "title": "Which row gives the correct structural and displayed formula of the named organic molecule?",
+    "context": "<figure class=\"question-original-figure new-source-image\"><a href=\"images/q153-original-formula-table.png\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"images/q153-original-formula-table.png\" loading=\"lazy\" decoding=\"async\" alt=\"Table of rows A to D with names, condensed formulas and original displayed formula diagrams\"></a><figcaption>Question diagram · <a href=\"images/q153-original-formula-table.png\" target=\"_blank\" rel=\"noopener noreferrer\">Open full size</a></figcaption></figure>",
+    "legend": "Select one answer",
+    "options": [
+      "Row A",
+      "Row B",
+      "Row C",
+      "Row D"
+    ],
+    "correct": "D",
+    "answer": "D. Row D",
+    "explanation": "<p class=\"definition\"><strong>Only row D correctly matches the compound name, structural formula and displayed formula for butan-1-ol.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>A: propan-2-ol is CH₃CH(OH)CH₃; the condensed formula shown contains an extra carbon.</li><li>B: the displayed formula represents propan-1-ol, but the condensed formula shown puts OH on carbon 2.</li><li>C: butan-2-ol should have one OH group, not two.</li><li>D: butan-1-ol is CH₃CH₂CH₂CH₂OH, and the displayed formula shows the OH at the end of a four-carbon chain.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q153-explain-concept.svg\" alt=\"Original chemistry concept teaching diagram\" loading=\"lazy\" decoding=\"async\"><figcaption>Chemistry concept diagram for revision.</figcaption></figure><h3>Why each option is correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Incorrect: name and condensed formula do not agree.</li><li><strong>B.</strong> Incorrect: name and condensed formula do not agree.</li><li><strong>C.</strong> Incorrect: it shows two hydroxyl groups rather than one.</li><li><strong>D.</strong> Correct: butan-1-ol has four carbons and a terminal –OH group.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> Check the number of carbons and the position of the –OH functional group.</p>"
+  },
+  {
+    "paperNumber": 154,
+    "sourceNumber": 34,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Organic Chemistry · Addition reactions",
+    "title": "Which equation describes an addition reaction?",
+    "context": "",
+    "legend": "Select one answer",
+    "options": [
+      "C<sub>5</sub>H<sub>12</sub> + 8O<sub>2</sub> → 5CO<sub>2</sub> + 6H<sub>2</sub>O",
+      "C<sub>3</sub>H<sub>8</sub> + Br<sub>2</sub> → C<sub>3</sub>H<sub>7</sub>Br + HBr",
+      "C<sub>10</sub>H<sub>22</sub> → C<sub>4</sub>H<sub>8</sub> + C<sub>6</sub>H<sub>12</sub> + H<sub>2</sub>",
+      "C<sub>4</sub>H<sub>8</sub> + H<sub>2</sub> → C<sub>4</sub>H<sub>10</sub>"
+    ],
+    "correct": "D",
+    "answer": "D. C<sub>4</sub>H<sub>8</sub> + H<sub>2</sub> → C<sub>4</sub>H<sub>10</sub>",
+    "explanation": "<p class=\"definition\"><strong>Adding hydrogen to C₄H₈ forms C₄H₁₀ by an addition reaction.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>Addition reactions commonly occur across an alkene C=C double bond.</li><li>Option D adds H₂ to C₄H₈ to make one saturated product, C₄H₁₀.</li><li>Option A is combustion, B substitution and C cracking.</li><li>Therefore D is the addition reaction.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q154-explain-concept.svg\" alt=\"Original chemistry concept teaching diagram\" loading=\"lazy\" decoding=\"async\"><figcaption>Chemistry concept diagram for revision.</figcaption></figure><h3>Why each option is correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> A is combustion.</li><li><strong>B.</strong> B is substitution of H by Br.</li><li><strong>C.</strong> C is cracking.</li><li><strong>D.</strong> D is hydrogenation, an addition reaction.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> Addition across C=C converts an alkene into a saturated product.</p>"
+  },
+  {
+    "paperNumber": 155,
+    "sourceNumber": 35,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Organic Chemistry · Ethanol manufacture",
+    "title": "Which reaction is used to make ethanol?",
+    "context": "",
+    "legend": "Select one answer",
+    "options": [
+      "adding steam to ethene",
+      "addition polymerisation",
+      "fractional distillation of petroleum",
+      "reacting ethene with aqueous bromine"
+    ],
+    "correct": "A",
+    "answer": "A. adding steam to ethene",
+    "explanation": "<p class=\"definition\"><strong>Ethene reacts with steam to produce ethanol by hydration.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>Industrial ethanol can be made by adding steam to ethene in the presence of an acid catalyst.</li><li>The overall reaction is C₂H₄ + H₂O ⇌ C₂H₅OH.</li><li>Addition polymerisation produces polymers; distillation separates petroleum fractions; bromine reacts with alkenes to form dibromoalkanes.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q155-explain-concept.svg\" alt=\"Original chemistry concept teaching diagram\" loading=\"lazy\" decoding=\"async\"><figcaption>Chemistry concept diagram for revision.</figcaption></figure><h3>Why each option is correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Correct: hydration of ethene makes ethanol.</li><li><strong>B.</strong> Incorrect: polymerisation makes poly(ethene).</li><li><strong>C.</strong> Incorrect: distillation separates mixtures, not ethanol production.</li><li><strong>D.</strong> Incorrect: bromine adds across the C=C bond.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> Steam + ethene produces ethanol, commonly using a phosphoric acid catalyst.</p>"
+  },
+  {
+    "paperNumber": 156,
+    "sourceNumber": 36,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Biochemistry · Proteins and peptide links",
+    "title": "Which structure represents a protein?",
+    "context": "<figure class=\"question-original-figure new-source-image\"><a href=\"images/q155-original-protein-choices.png\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"images/q155-original-protein-choices.png\" loading=\"lazy\" decoding=\"async\" alt=\"Four structural chain diagrams A to D to identify the protein peptide backbone\"></a><figcaption>Question diagram · <a href=\"images/q155-original-protein-choices.png\" target=\"_blank\" rel=\"noopener noreferrer\">Open full size</a></figcaption></figure>",
+    "legend": "Select one answer",
+    "options": [
+      "Diagram A",
+      "Diagram B",
+      "Diagram C",
+      "Diagram D"
+    ],
+    "correct": "A",
+    "answer": "A. Diagram A",
+    "explanation": "<p class=\"definition\"><strong>Diagram A shows a chain of amino-acid units connected by peptide bonds (–CONH–).</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>A protein is a polypeptide formed by condensation reactions of amino acids.</li><li>Its backbone repeatedly contains the –NH–CH(R)–CO– sequence, including peptide linkages –CO–NH–.</li><li>A has the correct repeated peptide pattern.</li><li>C and D contain oxygen links characteristic of polyesters, while B has an incorrect connectivity for the protein chain shown.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q156-explain-concept.svg\" alt=\"Original chemistry concept teaching diagram\" loading=\"lazy\" decoding=\"async\"><figcaption>Chemistry concept diagram for revision.</figcaption></figure><h3>Why each option is correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Correct: the chain contains the repeating peptide links.</li><li><strong>B.</strong> Incorrect: the group arrangement is not the amino-acid-derived protein backbone.</li><li><strong>C.</strong> Incorrect: oxygen-containing ester-type links are present.</li><li><strong>D.</strong> Incorrect: polyester-type rather than peptide linkages.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> Proteins are polyamides with repeated peptide (–CO–NH–) links.</p>"
+  },
+  {
+    "paperNumber": 157,
+    "sourceNumber": 37,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Polymers · Addition polymerisation",
+    "title": "Which structure represents the repeat unit of the addition polymer formed from but-1-ene?",
+    "context": "<figure class=\"question-original-figure new-source-image\"><a href=\"images/q156-original-butene-polymer-choices.png\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"images/q156-original-butene-polymer-choices.png\" loading=\"lazy\" decoding=\"async\" alt=\"Four labelled polymer repeating-unit structural diagrams A to D\"></a><figcaption>Question diagram · <a href=\"images/q156-original-butene-polymer-choices.png\" target=\"_blank\" rel=\"noopener noreferrer\">Open full size</a></figcaption></figure>",
+    "legend": "Select one answer",
+    "options": [
+      "Diagram A",
+      "Diagram B",
+      "Diagram C",
+      "Diagram D"
+    ],
+    "correct": "A",
+    "answer": "A. Diagram A",
+    "explanation": "<p class=\"definition\"><strong>The repeat unit is –CH₂–CH(C₂H₅)–, shown in diagram A.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>But-1-ene is CH₂=CH–CH₂–CH₃.</li><li>Addition polymerisation opens the C=C double bond, turning those two carbons into the polymer backbone.</li><li>The –CH₂CH₃ (ethyl) group remains attached to the second backbone carbon.</li><li>Only diagram A represents this two-carbon backbone with an ethyl side group.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q157-explain-concept.svg\" alt=\"Original chemistry concept teaching diagram\" loading=\"lazy\" decoding=\"async\"><figcaption>Chemistry concept diagram for revision.</figcaption></figure><h3>Why each option is correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Correct: two backbone carbons and a C₂H₅ side group.</li><li><strong>B.</strong> Incorrect: the substituents correspond to a different alkene.</li><li><strong>C.</strong> Incorrect: the backbone is not the correct two-carbon repeat unit.</li><li><strong>D.</strong> Incorrect: it omits the ethyl side chain.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> In alkene addition polymerisation, the C=C opens but side groups stay attached.</p>"
+  },
+  {
+    "paperNumber": 158,
+    "sourceNumber": 38,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Experimental Chemistry · Reaction rates",
+    "title": "A student measures the rate of two reactions.",
+    "context": "<p class=\"exam-question-line\">In one reaction, there is a change in mass of the reactants during the reaction.</p><p class=\"exam-question-line\">In the second reaction, there is a change in temperature during the reaction.</p><p class=\"exam-question-line\">Which piece of apparatus would be essential in both experiments?</p>",
+    "legend": "Select one answer",
+    "options": [
+      "balance",
+      "stop-watch",
+      "pipette",
+      "thermometer"
+    ],
+    "correct": "B",
+    "answer": "B. stop-watch",
+    "explanation": "<p class=\"definition\"><strong>Both rate experiments need a stopwatch because rate is the change measured per unit time.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>For the first reaction, mass is measured at different times using a balance and stopwatch.</li><li>For the second reaction, temperature is measured at different times using a thermometer and stopwatch.</li><li>Time measurement is required in both experiments.</li><li>Therefore the common essential apparatus is the stopwatch.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q158-explain-concept.svg\" alt=\"Original chemistry concept teaching diagram\" loading=\"lazy\" decoding=\"async\"><figcaption>Chemistry concept diagram for revision.</figcaption></figure><h3>Why each option is correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Incorrect: mass is measured only in the first experiment.</li><li><strong>B.</strong> Correct: a stopwatch is needed for both experiments.</li><li><strong>C.</strong> Incorrect: a pipette need not be essential to either.</li><li><strong>D.</strong> Incorrect: temperature is measured only in the second experiment.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> Rate = change in a measurable quantity ÷ time taken.</p>"
+  },
+  {
+    "paperNumber": 159,
+    "sourceNumber": 39,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Separating Mixtures · Chromatography",
+    "title": "The diagram shows a chromatography experiment.",
+    "context": "<p class=\"exam-question-line\">Which label shows the solvent front?</p><figure class=\"question-original-figure new-source-image\"><a href=\"images/q159-original-chromatogram.png\" target=\"_blank\" rel=\"noopener noreferrer\"><img src=\"images/q159-original-chromatogram.png\" loading=\"lazy\" decoding=\"async\" alt=\"Paper chromatography apparatus labelled A B C D with solvent front\"></a><figcaption>Question diagram · <a href=\"images/q159-original-chromatogram.png\" target=\"_blank\" rel=\"noopener noreferrer\">Open full size</a></figcaption></figure>",
+    "legend": "Select one answer",
+    "options": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "correct": "A",
+    "answer": "A. A",
+    "explanation": "<p class=\"definition\"><strong>Label A marks the solvent front, the highest point reached by the solvent on the chromatography paper.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>The solvent starts near the bottom of the paper and moves upward.</li><li>The solvent front is the horizontal line showing the furthest distance that the solvent has travelled.</li><li>In the diagram, A points to this top horizontal line.</li><li>B points to a separated spot, C to the baseline and D to the solvent level.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q159-explain-concept.svg\" alt=\"Original chemistry concept teaching diagram\" loading=\"lazy\" decoding=\"async\"><figcaption>Chemistry concept diagram for revision.</figcaption></figure><h3>Why each option is correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Correct: A is the solvent front.</li><li><strong>B.</strong> Incorrect: B identifies a substance spot.</li><li><strong>C.</strong> Incorrect: C identifies the baseline.</li><li><strong>D.</strong> Incorrect: D indicates the solvent level in the container.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> R<sub>f</sub> = distance moved by the spot ÷ distance moved by the solvent front.</p>"
+  },
+  {
+    "paperNumber": 160,
+    "sourceNumber": 40,
+    "sourcePaper": "0620/23/M/J/26",
+    "sourceUrl": "https://prepwithtee.com/yearly/igcse/chemistry-0620/2026/0620-23-may-june",
+    "chapter": "Qualitative Analysis · Anion tests",
+    "title": "Which row shows the reagents that are used to test for the chloride ion and for the sulfate ion?",
+    "context": "",
+    "legend": "Select one answer",
+    "options": [
+      "acidified aqueous silver nitrate; acidified aqueous barium nitrate",
+      "acidified aqueous barium nitrate; aluminium foil and aqueous sodium hydroxide",
+      "acidified aqueous silver nitrate; aluminium foil and aqueous sodium hydroxide",
+      "acidified aqueous barium nitrate; acidified aqueous silver nitrate"
+    ],
+    "correct": "A",
+    "answer": "A. acidified aqueous silver nitrate; acidified aqueous barium nitrate",
+    "explanation": "<p class=\"definition\"><strong>Use acidified aqueous silver nitrate for chloride and acidified aqueous barium nitrate for sulfate.</strong></p><h3>Step-by-step explanation</h3><ol class=\"chem-steps\"><li>Acidify the test solution with nitric acid, then add aqueous silver nitrate to test chloride ions: a white AgCl precipitate forms.</li><li>To test for sulfate ions, add acidified aqueous barium nitrate: a white BaSO₄ precipitate forms.</li><li>Aluminium foil plus sodium hydroxide is used for nitrate tests, not sulfate or chloride.</li><li>Therefore option A correctly matches both reagents.</li></ol><figure class=\"explanation-photo chemistry-visual\"><img src=\"images/q160-explain-concept.svg\" alt=\"Original chemistry concept teaching diagram\" loading=\"lazy\" decoding=\"async\"><figcaption>Chemistry concept diagram for revision.</figcaption></figure><h3>Why each option is correct or incorrect</h3><ul class=\"option-explanations\"><li><strong>A.</strong> Correct: AgNO₃ for chloride and Ba(NO₃)₂ for sulfate.</li><li><strong>B.</strong> Incorrect: the sulfate reagent is for nitrate testing.</li><li><strong>C.</strong> Incorrect: the sulfate test reagent is wrong.</li><li><strong>D.</strong> Incorrect: the reagents are swapped.</li></ul><p class=\"exam-tip\"><strong>Exam key idea:</strong> Halides → acidified silver nitrate; sulfates → acidified barium nitrate.</p>",
+    "tableHeaders": [
+      "chloride",
+      "sulfate"
+    ],
+    "tableRows": [
+      [
+        "aqueous acidified silver nitrate",
+        "aqueous acidified barium nitrate"
+      ],
+      [
+        "aqueous acidified barium nitrate",
+        "aluminium foil and aqueous sodium hydroxide"
+      ],
+      [
+        "aqueous acidified silver nitrate",
+        "aluminium foil and aqueous sodium hydroxide"
+      ],
+      [
+        "aqueous acidified barium nitrate",
+        "aqueous acidified silver nitrate"
+      ]
+    ]
   }
 ];
 const questionStates = questions.map(() => ({ selected: null, checked: false }));

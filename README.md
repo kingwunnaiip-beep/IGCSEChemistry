@@ -41,3 +41,9 @@ Question title rendering now correctly formats <sup>/<sub> markup (e.g. Al³⁺,
 
 ### 2026 Paper 23 continuation (new)
 Questions 131–142 correspond to original 0620/23/M/J/26 Q11–Q22, transcribed from the uploaded question screenshots. New explanation diagrams are custom SVG science drawings rather than decorative cards. Fixed title superscript/subscript rendering is retained.
+
+### Paper 23 continuation (Q143–151)
+Nine questions transcribed from the user-supplied screenshots: original 0620/23/M/J/26 Questions 23–31. Contextual tables, selectable answer rows and 9 original diagrammatic SVG explanations added.
+
+### Nov 2026: Q152–160
+Added source paper 0620/23/M/J/26, original Q32–40, with supplied original diagrams, transparent backgrounds, and nine original explanation SVGs. Q32 source screenshot appears to omit the alkene double-bond sign; source transcription retained and explanation clarifies the chemistry.
