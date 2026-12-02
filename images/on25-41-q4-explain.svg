@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 355" role="img" aria-label="Exothermic reaction profile and bonds in sulfur tetrafluoride reaction"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#206a58"/></marker></defs><g font-family="Arial, sans-serif" fill="#1b4337">
+<text x="24" y="34" font-size="24" font-weight="700">Exothermic reaction: products lower in energy</text>
+<path d="M110 290V75M110 290H900" stroke="#1b4337" stroke-width="4" fill="none" marker-end="url(#ar)"/><text x="24" y="170" font-size="20">energy</text><text x="603" y="332" font-size="20">progress of reaction</text>
+<path d="M110 190H270Q300 190 338 122Q366 53 412 99Q443 122 471 240Q482 268 519 268H873" stroke="#246f5b" stroke-width="5" fill="none"/>
+<path d="M270 190H445M470 100H523M510 268H840" stroke="#777" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+<text x="142" y="176" font-size="17" font-weight="700">SF₄ + 2H₂O</text><text x="578" y="252" font-size="17" font-weight="700">SO₂ + 4HF</text>
+<path d="M486 188V104" stroke="#c07c32" stroke-width="3" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="500" y="151" font-size="20">Eₐ</text>
+<path d="M745 193V263" stroke="#c07c32" stroke-width="3" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="755" y="228" font-size="20">ΔH = −54</text>
+<text x="133" y="342" font-size="17">Higher temperature favours reverse (endothermic) direction.</text>
+</g></svg>

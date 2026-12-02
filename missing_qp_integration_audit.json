@@ -1,0 +1,18 @@
+{
+  "paper42mj25": {
+    "part_fields": 55,
+    "unique_refs": 52,
+    "main_contexts": 6,
+    "parent_leads": 11,
+    "pages": 16,
+    "file": "0620_s25_qp_42.pdf"
+  },
+  "paper42": {
+    "part_fields": 66,
+    "unique_refs": 51,
+    "main_contexts": 6,
+    "parent_leads": 14,
+    "pages": 16,
+    "file": "0620_s26_qp_42.pdf"
+  }
+}

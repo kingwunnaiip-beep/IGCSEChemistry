@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-22",
+  "new_papers": [
+    "0620/21/O/N/21",
+    "0620/22/O/N/21",
+    "0620/23/O/N/21",
+    "0620/41/O/N/21",
+    "0620/42/O/N/21",
+    "0620/43/O/N/21"
+  ],
+  "new_paper_2_questions": 120,
+  "total_paper_2_questions": 1520,
+  "new_paper_4_main_questions": 18,
+  "new_paper_4_subquestions": 142,
+  "total_paper_4_sets": 38,
+  "total_paper_6_sets": 39,
+  "total_papers": 115,
+  "source_pdf_count": 12,
+  "new_paper_4_marks": 240,
+  "notes": "All new Paper 4 marking rows are self-marked against official screenshots. Existing whole-page annotation and local autosave code retained."
+}

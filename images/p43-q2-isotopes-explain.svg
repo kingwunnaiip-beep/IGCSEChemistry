@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 325" role="img" aria-label="Boron isotope nuclei with five protons and different neutron counts and weighted atomic mass">
+<g font-family="Arial,sans-serif" fill="#18483e"><text x="25" y="34" font-size="24" font-weight="bold">Boron isotopes: same protons, different neutrons</text>
+<circle cx="235" cy="155" r="83" fill="none" stroke="#599b8b" stroke-width="3"/><circle cx="580" cy="155" r="83" fill="none" stroke="#599b8b" stroke-width="3"/>
+<g font-size="16" text-anchor="middle"><text x="235" y="155">5 protons</text><text x="235" y="178">5 neutrons</text><text x="580" y="155">5 protons</text><text x="580" y="178">6 neutrons</text></g>
+<text x="235" y="83" font-size="28" text-anchor="middle" font-weight="bold">¹⁰B</text><text x="580" y="83" font-size="28" text-anchor="middle" font-weight="bold">¹¹B</text><text x="235" y="257" font-size="18" text-anchor="middle">20% abundance</text><text x="580" y="257" font-size="18" text-anchor="middle">80% abundance</text><text x="425" y="305" font-size="21" text-anchor="middle" font-weight="bold">Aᵣ = (10 × 20 + 11 × 80) ÷ 100 = 10.8</text></g></svg>

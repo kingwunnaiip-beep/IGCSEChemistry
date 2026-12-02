@@ -1,0 +1,25 @@
+{
+  "paper42mj25": {
+    "fields": 55,
+    "QP": {
+      "exact": 55
+    },
+    "MS": {
+      "exact": 55
+    },
+    "subsection_contexts": 39,
+    "main_question_contexts": 6
+  },
+  "paper42": {
+    "fields": 66,
+    "QP": {
+      "exact": 66
+    },
+    "MS": {
+      "exact": 48,
+      "approx": 18
+    },
+    "subsection_contexts": 56,
+    "main_question_contexts": 6
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "release": "Archive 8 integrated, 21 Nov 2026",
+  "paper2TotalQuestions": 1120,
+  "paper2TotalPapers": 28,
+  "paper4TotalPapers": 28,
+  "paper6TotalPapers": 4,
+  "allPaperSets": 60,
+  "added2022Paper2Questions": 160,
+  "added2022Paper4": {
+    "paper42fm22": {
+      "main": 6,
+      "parts": 56,
+      "marks": 80,
+      "sources": 56,
+      "chapterEntries": 6,
+      "contexts": 6
+    },
+    "paper41mj22": {
+      "main": 7,
+      "parts": 53,
+      "marks": 80,
+      "sources": 53,
+      "chapterEntries": 7,
+      "contexts": 7
+    },
+    "paper42mj22": {
+      "main": 6,
+      "parts": 49,
+      "marks": 80,
+      "sources": 49,
+      "chapterEntries": 6,
+      "contexts": 6
+    },
+    "paper43mj22": {
+      "main": 6,
+      "parts": 46,
+      "marks": 80,
+      "sources": 46,
+      "chapterEntries": 6,
+      "contexts": 6
+    }
+  },
+  "added2022Paper6": [
+    {
+      "code": "0620/62/F/M/22",
+      "originalQPPages": 10,
+      "msReferencePages": 3
+    },
+    {
+      "code": "0620/61/M/J/22",
+      "originalQPPages": 10,
+      "msReferencePages": 3
+    },
+    {
+      "code": "0620/62/M/J/22",
+      "originalQPPages": 10,
+      "msReferencePages": 3
+    },
+    {
+      "code": "0620/63/M/J/22",
+      "originalQPPages": 10,
+      "msReferencePages": 3
+    }
+  ],
+  "knownLimitations": [
+    "Paper 6 is a self-marked source-image viewer rather than automatically graded, subquestion-level practice.",
+    "2022 chapter tags are study-oriented classifications and should be reviewed before being used for high-stakes performance reporting.",
+    "The separate 0620/42/F/M/26 official Paper 4 MS is still not included."
+  ]
+}

@@ -1,0 +1,26 @@
+.p6-workspace{background:#fffefa;border:1px solid #cbdcd1;border-radius:18px;padding:clamp(15px,3vw,28px);max-width:1080px;margin:0 auto 25px;color:#1d4639;}
+.p6-heading{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;}
+.p6-heading h2{margin:0;font-size:clamp(20px,2.4vw,28px);font-weight:850;}
+.p6-heading p{font-size:13px;margin:9px 0;color:#526d60;line-height:1.5;}
+.p6-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid #dce9de;padding:15px 0;}
+.p6-controls select{font:inherit;font-size:14px;font-weight:750;color:#164c39;background:#f6fbf7;padding:11px 12px;border:1px solid #bad4c3;border-radius:10px;max-width:100%;}
+.p6-controls button{padding:10px 15px;border:1px solid #b9d1c0;background:#fff;border-radius:10px;font:inherit;font-weight:750;color:#1b624a;cursor:pointer;}
+.p6-controls button:disabled{opacity:.4;cursor:not-allowed;}
+.p6-paper-view{margin:20px 0 14px;}
+.p6-paper-view img{max-width:100%;width:min(100%,830px);height:auto;display:block;margin:0 auto;border:1px solid #d7e2d7;border-radius:10px;background:white;}
+.p6-workspace a{color:#12694a;font-size:13px;font-weight:700;}
+.p6-notes{border-top:1px solid #dce9de;margin-top:20px;padding-top:18px;}
+.p6-notes label{display:block;font-weight:800;font-size:14px;margin-bottom:10px;}
+.p6-notes textarea{display:block;width:100%;border:1px solid #cadbcf;border-radius:11px;min-height:140px;padding:14px;font-size:16px;font-family:inherit;color:#214437;resize:vertical;}
+.p6-notes small{font-size:12px;color:#617b6d;}
+.p6-ms{background:#f5faf6;border:1px solid #cdded0;border-radius:12px;padding:14px;margin-top:19px;}
+.p6-ms summary{font-weight:800;cursor:pointer;}
+.p6-ms img{max-width:100%;height:auto;border:1px solid #d6e2d8;border-radius:8px;margin-top:12px;}
+.p6-ms p{font-size:13px;color:#51695b;line-height:1.5;}
+@media(max-width:600px){.p6-workspace{padding:12px}.p6-controls select{width:100%}.p6-paper-view{margin-top:12px}}
+
+/* Compact mark-scheme navigation for multi-page published MS documents. */
+.p6-ms-pager{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0 5px;}
+.p6-ms-pager button{border:1px solid #bfd5c6;background:rgba(255,255,255,.8);color:#1d654e;border-radius:9px;padding:8px 11px;cursor:pointer;font:inherit;font-weight:700;font-size:12px;}
+.p6-ms-pager button:disabled{opacity:.4;cursor:not-allowed;}
+.p6-ms-pager span{font-size:12px;color:#527465;}

@@ -1,0 +1,25 @@
+{
+  "p2_chapter_fixes": [
+    {
+      "paper": "0620/23/O/N/21",
+      "question": 38,
+      "new_chapter": 19
+    },
+    {
+      "paper": "0620/23/O/N/21",
+      "question": 40,
+      "new_chapter": 20
+    },
+    {
+      "paper": "0620/23/O/N/23",
+      "question": 38,
+      "new_chapter": 20
+    },
+    {
+      "paper": "0620/21/O/N/22",
+      "question": 36,
+      "new_chapter": 18
+    }
+  ],
+  "p6_tag_updates": 319
+}

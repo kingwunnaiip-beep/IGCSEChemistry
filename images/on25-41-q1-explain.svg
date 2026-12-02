@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 355" role="img" aria-label="Isotopes and proton neutron electron counts"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#206a58"/></marker></defs><g font-family="Arial, sans-serif" fill="#1b4337">
+<text x="24" y="35" font-size="24" font-weight="700">Isotopes: protons stay the same; neutrons change</text>
+<g transform="translate(120 174)"><circle r="84" fill="none" stroke="#206a58" stroke-width="3"/><circle r="33" fill="#e8f2ed" stroke="#2e6253" stroke-width="2"/><text text-anchor="middle" y="4" font-size="18" font-weight="700">Ar</text><circle cx="0" cy="-84" r="7" fill="#4386ab"/><circle cx="-84" cy="0" r="7" fill="#4386ab"/><circle cx="83" cy="0" r="7" fill="#4386ab"/><circle cx="0" cy="84" r="7" fill="#4386ab"/><text x="-50" y="113" font-size="15">18 e⁻</text></g>
+<text x="267" y="120" font-size="19">⁴⁰₁₈Ar</text><text x="267" y="154" font-size="17">18 protons</text><text x="267" y="183" font-size="17">22 neutrons</text><text x="267" y="212" font-size="17">18 electrons</text>
+<path d="M396 168H510" stroke="#206a58" stroke-width="3" marker-end="url(#ar)"/><text x="401" y="145" font-size="16">isotope change</text>
+<text x="547" y="120" font-size="19">⁴²₁₈Ar</text><text x="547" y="154" font-size="17">18 protons</text><text x="547" y="183" font-size="17" font-weight="700" fill="#1e765d">24 neutrons</text><text x="547" y="212" font-size="17">18 electrons</text>
+<text x="24" y="312" font-size="19">For ²⁺ ions: electrons = atomic number − 2.   Number of atoms = moles × 6.02 × 10²³.</text>
+</g></svg>

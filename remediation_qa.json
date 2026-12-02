@@ -1,0 +1,29 @@
+{
+  "paper2": {
+    "sets": 38,
+    "questions": 1520,
+    "images_checked": 1779
+  },
+  "paper4": {
+    "sets": 38,
+    "fields": 1981,
+    "source_status": {
+      "qp,exact": 1817,
+      "ms,exact": 1950,
+      "qp,approx": 43,
+      "qp,unavailable": 121,
+      "ms,approx": 31
+    }
+  },
+  "paper6": {
+    "sets": 39,
+    "pages": 387,
+    "chapter21_pages": 68
+  },
+  "javascript_files_checked": 29,
+  "broken_image_pdf_references": 0,
+  "unresolved_missing_qp_pdfs": [
+    "0620_s26_qp_42.pdf",
+    "0620_s25_qp_42.pdf"
+  ]
+}

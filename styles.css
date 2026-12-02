@@ -1839,3 +1839,40 @@
 .question-original-figure.new-source-image img{border:0;background:transparent;box-shadow:none;padding:0;object-fit:contain;max-height:none;}
 .question-original-figure.new-source-image figcaption{font-size:.76em;color:#60736b;}
 @media (max-width:600px){.question-original-figure.new-source-image{max-width:100%;}.question-original-figure.new-source-image img{width:100%;height:auto;}}
+
+/* 0620/21/M/J/25 question photos, external learning resources */
+.mj25-original-link {font-size:.88em;margin:1rem 0 .5rem;}
+.mj25-original-link a {color:#166f55;text-decoration:underline;text-underline-offset:3px;font-weight:650;}
+.mj25-online-figure {display:block;text-align:center;padding:1rem;margin:1rem auto;max-width:620px;border:1px solid #d3e1d8;border-radius:14px;background:rgba(255,255,255,.7)}
+.mj25-online-figure img {display:block;max-height:290px;max-width:100%;object-fit:contain;margin:auto;}
+.mj25-online-figure figcaption {font-size:.78em;margin-top:.6rem;line-height:1.4;color:#486559;}
+.question-original-figure img {max-width:100%;object-fit:contain;}
+.mj25-original-photo {margin:.6rem 0 1rem; max-width:900px;border:1px solid #d2e1d8;border-radius:12px;padding:.65rem 1rem;background:rgba(255,255,255,.65)}
+.mj25-original-photo summary {cursor:pointer;font-size:.88em;font-weight:650;color:#166f55;}
+.mj25-original-photo img {display:block;width:100%;height:auto;margin:.75rem auto .25rem;border-radius:4px;background:white;}
+/* Keep the transparent header logo in the header, never fixed over question text. */
+.brand-logo { position: static !important; top:auto !important; left:auto !important; width:76px !important; height:76px !important; flex:0 0 76px !important; }
+.brand { padding-left:0 !important; min-height:76px !important; }
+@media (max-width:680px) {.brand-logo {width:62px !important;height:62px !important;flex-basis:62px !important;} .brand {min-height:62px !important;} }
+.exam-question-bullets {margin:1rem auto;padding-left:2rem;}
+.exam-question-bullets li {margin:.45rem 0;}
+
+/* Exact October/November 2025 original-paper question crops */
+.w25-original-figure { margin: 1.25rem auto 1.45rem; padding: 0; text-align:center; max-width:980px; border: 1px solid #d4e2d8; border-radius: 16px; overflow:hidden; background:rgba(255,255,255,.35); }
+.w25-original-figure img { width:100%; max-width:960px; height:auto; object-fit:contain; display:block; margin:auto; image-rendering:auto; }
+.w25-original-figure figcaption {font-size:.82rem;color:#536d62;padding:.55rem 1rem .85rem;}
+@media(max-width:600px){.w25-original-figure{margin:1rem -5px}.w25-original-figure img{width:100%}}
+
+/* February/March 2024 Paper 22 — source question images */
+.fm24-original-figure{margin:0 0 1rem;padding:0.85rem;border:1px solid #d9e4e5;border-radius:16px;background:#fff;overflow:hidden;}
+.fm24-original-figure img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:left top;mix-blend-mode:multiply;}
+.fm24-original-figure figcaption{padding-top:.6rem;font-size:.8em;color:#596875;}
+.fm24-original-figure figcaption a{color:#146e94;text-decoration:underline;}
+
+/* Long official textbook chapter titles should not push the answer toolbar off screen. */
+.chapter-chip{white-space:normal;overflow-wrap:anywhere;line-height:1.35;text-align:left;}
+
+/* October/November 2024 original Cambridge question crops */
+.w24-exam-figure img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;object-position:left top;}
+.w24-exam-figure{margin:10px 0 18px;}
+.w24-exam-figure figcaption{font-size:12px;line-height:1.5;}

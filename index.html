@@ -1,110 +1,220 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#f4f6ef">
-	<title>IGCSE Chemistry 0620 Paper 2 Practice</title>
-	<link rel="stylesheet" href="styles.css">
-</head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f4f6ef" name="theme-color"/>
+<title>IGCSE Chemistry 0620 · Paper 2, Paper 4 &amp; Paper 6</title>
+<link href="styles.css" rel="stylesheet"/>
+<link href="paper4.css" rel="stylesheet"/>
+<link href="paper6.css" rel="stylesheet"/>
+<link href="annotations.css" rel="stylesheet"/>
+<link href="page-annotation.css" rel="stylesheet"/>
+<link href="interface.css" rel="stylesheet"/></head>
 <body>
-	<div class="page">
-		<header class="topbar">
-			<div class="brand">
-				<img class="brand-logo" src="images/dr-king-wunna-top-logo.png" alt="Dr King Wunna logo">
-				<span>IGCSE Chemistry 0620</span>
-			</div>
-			<span class="topic">Paper 2 Practice.</span>
-		</header>
-<main>
-			<div class="quiz-layout" id="quiz-layout">
-				<aside class="question-navigator" id="question-navigator" aria-label="Question navigator">
-					<div class="text-size-controls" role="group" aria-label="Quiz text size">
-						<span>Text size</span>
-						<button id="decrease-text" type="button" aria-label="Decrease quiz text size">A−</button>
-						<output id="text-size-value" aria-live="polite">100%</output>
-						<button id="increase-text" type="button" aria-label="Increase quiz text size">A+</button>
-						<button id="reset-text" type="button">Reset</button>
-					</div>
-					<button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true" aria-label="Turn answer sounds off">Sound: On</button>
-					<nav aria-label="Quiz questions" tabindex="0">
-						<div class="question-nav-list" id="question-nav-list"></div>
-					</nav>
-				</aside>
+<div class="page watermark-page">
+<header class="topbar">
+<div class="brand">
+<img alt="Dr King Wunna logo" class="brand-logo" src="images/dr-king-wunna-top-logo.png"/>
+<span>IGCSE Chemistry 0620</span>
+</div>
+<span class="topic">Paper 2 Practice.</span>
+<div class="paper-choice-wrap">
+<label for="paper-select">Choose Paper</label>
+<select aria-label="Choose paper type" id="paper-select">
+<option selected="" value="paper2">Paper 2 · Multiple Choice</option>
+<option value="paper4">Paper 4 · Extended Theory</option>
+<option value="paper6">Paper 6 · Alternative to Practical</option>
+</select>
+</div>
+</header>
+<main><div class="learning-shell" id="learning-shell"><aside aria-label="Practice library sidebar" class="learning-sidebar" id="learning-sidebar"><div class="learning-sidebar-heading"><div><span class="filter-eyebrow">CHEMISTRY PRACTICE</span><strong>Practice Library</strong></div><button aria-label="Close practice library" class="sidebar-close" id="close-learning-sidebar" type="button">×</button></div><section aria-label="Paper and topic filters" class="practice-filters" id="practice-filters">
+<div class="filter-title"><span class="filter-eyebrow">PRACTICE LIBRARY</span><strong>Find your questions</strong></div>
+<div class="filter-controls">
+<div class="filter-field filter-mode-field">
+<label for="filter-mode">Browse</label>
+<select aria-label="Browse by paper or textbook chapter" id="filter-mode">
+<option value="paper">By Paper</option>
+<option value="topic">By Chapter</option>
+</select>
+</div>
+<div class="filter-field filter-value-field">
+<label for="filter-value" id="filter-value-label">Past paper</label>
+<select aria-label="Choose a past paper" id="filter-value"><option value="all">All papers</option></select>
+</div>
+</div>
+<output aria-live="polite" class="filter-summary" id="filter-summary">960 questions · All papers</output>
+</section><section aria-label="Display and sound settings" class="sidebar-settings"><h3>Display settings</h3><div aria-label="Quiz text size" class="text-size-controls" role="group">
+<span>Text size</span>
+<button aria-label="Decrease quiz text size" id="decrease-text" type="button">A−</button>
+<output aria-live="polite" id="text-size-value">100%</output>
+<button aria-label="Increase quiz text size" id="increase-text" type="button">A+</button>
+<button id="reset-text" type="button">Reset</button>
+</div><button aria-label="Turn answer sounds off" aria-pressed="true" class="sound-toggle" id="sound-toggle" type="button">Sound: On</button></section><div class="sidebar-questions-section" id="sidebar-paper2"><h3>Paper 2 · Questions</h3><div class="p2-progress-actions"><span id="paper2-save-status" role="status" aria-live="polite">Autosave on</span><button id="paper2-reset-progress" type="button">Reset saved progress</button></div><aside aria-label="Question navigator" class="question-navigator" id="question-navigator">
 
-				<section class="quiz" aria-labelledby="question-title">
-				<div class="question-header">
-					<div class="question-info-row" tabindex="0" role="group" aria-label="Question number and past-paper source">
-						<span id="question-count">Question 1 · 160 questions available</span>
-						<span class="chapter-chip" id="chapter-tag">Chapter 1 · States of Matter</span>
-						<div class="question-paper" id="question-paper" hidden>
-							<span class="paper-label visually-hidden">Past paper</span>
-							<a class="paper-code" id="paper-code" target="_blank" rel="noopener noreferrer"></a>
-							<span class="paper-session" id="paper-session"></span>
-						</div>
-					</div>
-<div class="question-header-actions" role="group" aria-label="Quiz reference and navigation">
-                    <button class="periodic-table-toggle" id="open-periodic-table" type="button" aria-label="Open periodic table" title="Open periodic table" aria-haspopup="dialog" aria-controls="periodic-modal">
-                      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M2.5 9h19M9 3.5v17M15 9v11"/><path d="M3 14.5h18"/></svg><span class="periodic-button-label">Periodic Table</span>
-                    </button>
-					<button class="panel-toggle" id="toggle-navigator" type="button" aria-label="Hide questions" title="Hide questions" aria-controls="question-navigator" aria-expanded="true">
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-					</button>
-                    </div>
-				</div>
-				<div class="progress-track" id="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="1" aria-valuemax="160" aria-valuenow="1">
-					<div class="progress-value" id="progress-value" style="width: 0.625%"></div>
-				</div>
-				<h2 id="question-title" tabindex="-1"></h2>
-				<div id="question-context" class="question-context"></div>
 
-				<form id="quiz-form">
-					<fieldset>
-						<legend id="question-legend"></legend>
-						<div id="answer-options" class="answer-options"></div>
-					</fieldset>
+<nav aria-label="Quiz questions" tabindex="0">
+<div class="question-nav-list" id="question-nav-list"></div>
+</nav>
+</aside></div><div class="sidebar-questions-section" hidden="" id="sidebar-paper4"><aside aria-label="Paper 4 question navigator" class="paper4-nav">
+<h2 id="paper4-nav-heading">Paper 42 · Questions</h2><div class="paper4-navlist" id="paper4-nav"></div>
+<p class="paper4-help" id="paper4-nav-description">All six questions are available. Structured answers can be self-marked against marking points.</p>
+</aside></div><section class="sidebar-questions-section" id="sidebar-paper6" aria-label="Paper 6 question navigator" hidden>
+<h3>Paper 6 · Questions</h3><p class="p6-sidebar-hint" id="p6-sidebar-hint">Select a paper or chapter to browse its practical questions.</p>
+<nav id="p6-sidebar-nav" class="p6-sidebar-nav" aria-label="Paper 6 main questions"></nav>
+<select id="p6-paper-choice" hidden aria-hidden="true" tabindex="-1"></select>
+</section></aside><button aria-label="Close practice library" class="learning-sidebar-backdrop" id="learning-sidebar-backdrop" tabindex="-1" type="button"></button><div class="learning-content"><div class="learning-toolbar"><button aria-controls="learning-sidebar" aria-expanded="false" aria-label="Open practice library sidebar" class="panel-toggle library-hamburger" id="toggle-navigator" title="Show or hide practice library" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+</button><div class="learning-toolbar-copy"><strong>Practice Library</strong><span id="toolbar-filter-summary">Browse by paper or textbook chapter</span></div></div>
 
-					<div class="actions">
-						<button id="check-button" type="submit" disabled>Check answer</button>
-						<span class="hint" id="selection-hint">Select an option to continue</span>
-						<button id="next-question-button" type="button" hidden>Next question</button>
-					</div>
-					<div id="score-summary" class="score-summary" role="status" hidden></div>
-					<p class="visually-hidden" id="answer-announcement" role="status" aria-live="polite" aria-atomic="true"></p>
-					<div class="feedback" id="feedback" role="region" aria-label="Answer explanation"></div>
-				</form>
-				</section>
-			</div>
-		</main>
-	</div>
-	<div class="periodic-modal" id="periodic-modal" role="dialog" aria-modal="true" aria-labelledby="periodic-title" hidden>
-    <div class="periodic-modal-panel">
-      <div class="periodic-modal-header">
-        <div class="periodic-title-group"><strong id="periodic-title">Periodic Table</strong><span>Quick reference · zoom and pan</span></div>
-        <div class="periodic-controls" role="group" aria-label="Periodic table controls">
-          <button id="periodic-zoom-out" type="button" aria-label="Zoom out">−</button>
-          <output id="periodic-zoom-level" aria-live="polite">100%</output>
-          <button id="periodic-zoom-in" type="button" aria-label="Zoom in">+</button>
-          <button id="periodic-zoom-reset" type="button" aria-label="Reset zoom">Reset</button>
-          <button id="periodic-close" type="button" aria-label="Close periodic table" title="Close periodic table">✕</button>
-        </div>
-      </div>
-      <div class="periodic-table-viewer" id="periodic-table-viewer" tabindex="0" aria-label="Scroll to explore the periodic table">
-        <img id="periodic-reference-image" src="images/periodic-table-reference.svg" alt="Periodic table of elements showing symbols, atomic numbers and relative atomic masses" draggable="false" />
-      </div>
-      <div class="periodic-modal-footer">Use +/− to zoom, scroll to pan, or press Esc to return to your question. <a href="images/periodic-table-reference.svg" target="_blank" rel="noopener noreferrer">Open full size</a></div>
+<div class="quiz-layout sidebar-quiz-layout" id="quiz-layout">
+
+<section aria-labelledby="question-title" class="quiz">
+<div class="question-header">
+<div aria-label="Question number and past-paper source" class="question-info-row" role="group" tabindex="0">
+<span id="question-count">Question 1 · 960 questions available</span>
+<span class="chapter-chip" id="chapter-tag">Chapter 1 · States of Matter</span>
+<div class="question-paper" hidden="" id="question-paper">
+<span class="paper-label visually-hidden">Past paper</span>
+<a class="paper-code" id="paper-code" rel="noopener noreferrer" target="_blank"></a>
+<span class="paper-session" id="paper-session"></span>
+</div>
+</div>
+<div aria-label="Quiz reference and navigation" class="question-header-actions" role="group">
+<button aria-controls="periodic-modal" aria-haspopup="dialog" aria-label="Open periodic table" class="periodic-table-toggle" id="open-periodic-table" title="Open periodic table" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><rect height="17" rx="2" width="19" x="2.5" y="3.5"></rect><path d="M2.5 9h19M9 3.5v17M15 9v11"></path><path d="M3 14.5h18"></path></svg><span class="periodic-button-label">Periodic Table</span>
+</button>
+
+</div>
+</div>
+<div aria-label="Quiz progress" aria-valuemax="600" aria-valuemin="1" aria-valuenow="1" class="progress-track" id="progress-track" role="progressbar">
+<div class="progress-value" id="progress-value" style="width: 0.556%"></div>
+</div>
+<h2 id="question-title" tabindex="-1"></h2>
+<div class="question-context" id="question-context"></div>
+<form id="quiz-form">
+<fieldset>
+<legend id="question-legend"></legend>
+<div class="answer-options" id="answer-options"></div>
+</fieldset>
+<div class="actions">
+<button disabled="" id="check-button" type="submit">Check answer</button>
+<span class="hint" id="selection-hint">Select an option to continue</span>
+<button hidden="" id="next-question-button" type="button">Next question</button>
+</div>
+<div class="score-summary" hidden="" id="score-summary" role="status"></div>
+<p aria-atomic="true" aria-live="polite" class="visually-hidden" id="answer-announcement" role="status"></p>
+<div aria-label="Answer explanation" class="feedback" id="feedback" role="region"></div>
+</form>
+</section>
+</div>
+<section aria-label="Paper 4 structured questions" class="paper4-workspace sidebar-paper4-workspace" hidden="" id="paper4-workspace">
+<div class="paper4-main">
+<div class="paper4-hero" hidden="">
+<div class="paper4-eyebrow"><span>Cambridge IGCSE Chemistry 0620</span> <span>·</span> <span>Paper 4 · Theory (Extended)</span></div>
+<h1 id="paper4-hero-title">Paper 42 · May/June 2026</h1>
+<p>Work through structured-response questions, type your answers, and check marking points. Each Paper 4 paper has its own questions and score, separate from the Paper 2 MCQs.</p>
+<div class="paper4-tags"><span id="paper4-code-tag">0620/42/M/J/26</span><span>Full paper: 80 marks</span><span>1 hour 15 minutes</span><span id="paper4-questiontag">Complete practice · Q1–6 · 80 marks</span></div>
+<p class="paper4-help" id="paper4-source-note">Practice prompts are adapted from the original paper. <a href="https://www.scribd.com/document/1078434531/0620-s26-qp-42" rel="noopener noreferrer" target="_blank">View original question paper</a> · <a href="https://www.papersdaddy.com/cambridge/igcse/chemistry-0620/2026-may-june/0620_s26_ms_42.pdf" rel="noopener noreferrer" target="_blank">View mark scheme</a></p>
+</div>
+<div class="paper4-scorebar"><span class="paper4-score" id="paper4-score">Paper 4 progress: 0/6 questions checked</span><span class="p4-autosave-indicator" id="paper4-save-status" role="status" aria-live="polite">Autosave on · this browser</span><button class="paper4-periodic" id="paper4-periodic" type="button">Periodic Table</button></div>
+<section aria-label="Current Paper 4 question" class="paper4-panel">
+<div class="paper4-head"><span id="paper4-position">Question 1 of 6 available</span><span id="paper4-topic">Group I and Group VII</span><span class="paper4-chapter-chip" id="paper4-chapter-tag">Chapter 13 · The Periodic Table</span><span id="paper4-marks">6 marks</span></div>
+<h2 id="paper4-question-title" tabindex="-1">Question 1</h2>
+<nav id="paper4-subquestion-tabs" class="p4-subtabs" aria-label="Subquestions of the selected question"></nav>
+<div class="paper4-progress-track"><div id="paper4-progress"></div></div>
+<p class="paper4-prompt" id="paper4-prompt"></p>
+<div id="paper4-blocks"></div>
+<div id="paper4-teaching"></div>
+<div class="paper4-actions">
+<button aria-label="Previous Paper 4 question" id="paper4-prev" type="button">Previous</button>
+<button class="primary" id="paper4-check" type="button">Check Answers &amp; View MS Points</button>
+<button aria-label="Next Paper 4 question" id="paper4-next" type="button">Next question</button>
+</div>
+<p aria-live="polite" class="paper4-help" id="paper4-status" role="status">Written explanations are self-marked against the marking points. Short symbols and terms are checked automatically. No responses are sent online.</p>
+</section>
+</div>
+
+</section>
+<section class="p6-workspace" id="paper6-workspace" aria-label="Paper 6 alternative-to-practical practice" hidden>
+  <div class="p6-heading"><div><h2>Paper 6 · Alternative to Practical</h2>
+  <p>Work directly from the original question paper, enter working notes, then reveal the published Cambridge marking guidance. This is self-marked practice, not an automatically graded subquestion quiz.</p></div>
+  <strong id="p6-source-code">0620/62/F/M/22</strong></div>
+  <div class="p6-controls">
+  <button type="button" id="p6-prev">Previous page</button><span id="p6-page-index" aria-live="polite"></span><span id="p6-chapter-tag" class="p6-current-chapters"></span>
+  <button type="button" id="p6-next">Next page</button></div>
+  <div class="p6-paper-view"><img id="p6-question-image" alt="Original practical question paper screenshot" loading="lazy" />
+  <p><a id="p6-qp-link" target="_blank" rel="noopener noreferrer">Open exact original QP page</a></p></div>
+  <div class="p6-notes"><label for="p6-notes">Your practical observations and calculations</label>
+    <textarea id="p6-notes" spellcheck="false" placeholder="Write your method, readings, calculations and conclusions here..."></textarea>
+    <small id="p6-save-status" aria-live="polite">Notes autosave locally</small></div>
+  <details class="p6-ms" id="p6-ms-details"><summary>Reveal official mark scheme</summary>
+    <p id="p6-ms-ref"></p>
+    <img id="p6-ms-image" alt="Original Cambridge mark-scheme page" loading="lazy" />
+    <div class="p6-ms-pager" aria-label="Browse matching mark-scheme pages">
+      <button type="button" id="p6-ms-prev-page">Previous MS page</button>
+      <span id="p6-ms-page-position" aria-live="polite"></span>
+      <button type="button" id="p6-ms-next-page">Next MS page</button>
     </div>
-  </div>
-
-	<div class="answer-cue" id="answer-cue" hidden aria-hidden="true">
-		<span class="answer-cue-icon" id="answer-cue-icon">✓</span>
-		<strong id="answer-cue-label">Correct!</strong>
-	</div>
-	<div class="teacher-badge" role="note" aria-label="Dr King Wunna">
-		<span class="teacher-badge-dot" aria-hidden="true"></span>
-		<span>Dr King Wunna</span>
-	</div>
-
-	<script src="script.js"></script>
-</body>
+    <p><a id="p6-ms-link" target="_blank" rel="noopener noreferrer">Open matching MS reference page</a> · <a id="p6-ms-next" target="_blank" rel="noopener noreferrer">View full MS PDF</a></p>
+  </details>
+</section>
+</div></div></main>
+</div>
+<div aria-labelledby="periodic-title" aria-modal="true" class="periodic-modal" hidden="" id="periodic-modal" role="dialog">
+<div class="periodic-modal-panel">
+<div class="periodic-modal-header">
+<div class="periodic-title-group"><strong id="periodic-title">Periodic Table</strong><span>Quick reference · zoom and pan</span></div>
+<div aria-label="Periodic table controls" class="periodic-controls" role="group">
+<button aria-label="Zoom out" id="periodic-zoom-out" type="button">−</button>
+<output aria-live="polite" id="periodic-zoom-level">100%</output>
+<button aria-label="Zoom in" id="periodic-zoom-in" type="button">+</button>
+<button aria-label="Reset zoom" id="periodic-zoom-reset" type="button">Reset</button>
+<button aria-label="Close periodic table" id="periodic-close" title="Close periodic table" type="button">✕</button>
+</div>
+</div>
+<div aria-label="Scroll to explore the periodic table" class="periodic-table-viewer" id="periodic-table-viewer" tabindex="0">
+<img alt="Periodic table of elements showing symbols, atomic numbers and relative atomic masses" draggable="false" id="periodic-reference-image" src="images/periodic-table-reference.svg">
+</img></div>
+<div class="periodic-modal-footer">Use +/− to zoom, scroll to pan, or press Esc to return to your question. <a href="images/periodic-table-reference.svg" rel="noopener noreferrer" target="_blank">Open full size</a></div>
+</div>
+</div>
+<div aria-hidden="true" class="answer-cue" hidden="" id="answer-cue">
+<span class="answer-cue-icon" id="answer-cue-icon">✓</span>
+<strong id="answer-cue-label">Correct!</strong>
+</div>
+<div aria-label="Dr King Wunna" class="teacher-badge" role="note">
+<span aria-hidden="true" class="teacher-badge-dot"></span>
+<span>Dr King Wunna</span>
+</div>
+<script src="chapters.js"></script>
+<script src="script.js"></script>
+<script src="paper41-data.js"></script>
+<script src="paper43-data.js"></script>
+<script src="paper42-fm-data.js"></script>
+<script src="paper41-on25-data.js"></script>
+<script src="paper41-on24-data.js"></script>
+<script src="paper42-on25-data.js"></script>
+<script src="paper43-on25-data.js"></script>
+<script src="paper41-mj25-data.js"></script>
+<script src="paper42-mj25-data.js"></script>
+<script src="paper43-mj25-data.js"></script>
+<script src="paper42-fm25-data.js"></script>
+<script src="paper4-2024-additions.js"></script>
+<script src="paper4-part-sources.js"></script>
+<script src="paper4-main-contexts.js"></script>
+<script src="paper4-2023-additions.js"></script>
+<script src="paper4-2022-additions.js"></script>
+<script src="paper4-2022-on-additions.js"></script>
+<script src="paper4-2021-fm-additions.js"></script>
+<script src="paper4-2021-mj-additions.js"></script>
+<script src="paper4-2021-on-additions.js"></script>
+<script src="paper4.js"></script>
+<script src="annotations.js"></script>
+<script src="page-annotation.js"></script>
+<script src="paper6-data.js"></script>
+<script src="filters.js"></script>
+<script src="interface.js"></script>
+<script src="paper6.js"></script></body>
 </html>

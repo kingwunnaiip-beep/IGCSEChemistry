@@ -1,0 +1,274 @@
+/* Shared practice library and question panel — Paper 2 and Paper 4. */
+:root {--sidebar-width:324px;}
+body { position:relative; }
+/* A quiet, viewport-fitted watermark. This never captures clicks or obscures inputs. */
+body::after {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:7;
+  background-image:url("images/dr-king-wunna-top-logo.png");
+  background-repeat:no-repeat;
+  background-position:center center;
+  background-size:min(94vw, 91vh) auto;
+  opacity:.032;
+}
+/* Place the UI above the watermark; controls remain fully interactive. */
+.periodic-modal { z-index:110 !important; }
+.teacher-badge { z-index:24; }
+.learning-shell {
+  display:grid;
+  grid-template-columns:var(--sidebar-width) minmax(0,1fr);
+  gap:clamp(12px,1.6vw,24px);
+  align-items:start;
+  min-width:0;
+}
+.learning-shell.sidebar-closed { grid-template-columns:minmax(0,1fr); }
+.learning-sidebar {
+  position:sticky;
+  top:14px;
+  z-index:10;
+  min-width:0;
+  max-height:calc(100dvh - 28px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  padding:16px 14px 18px;
+  border:1px solid #cfe2d5;
+  border-radius:18px;
+  background:rgba(255,254,250,.97);
+  box-shadow:0 8px 28px rgba(16,48,38,.075);
+}
+.learning-shell.sidebar-closed > .learning-sidebar {display:none;}
+.learning-sidebar-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 14px;border-bottom:1px solid #e0eae3;}
+.learning-sidebar-heading>div {display:flex;flex-direction:column;gap:3px;}
+.learning-sidebar-heading strong {font-size:18px;line-height:1.2;color:#174735;}
+.sidebar-close { display:grid;place-items:center;width:32px;height:32px;border:1px solid #d6e5da;border-radius:9px;background:#f5f9f4;color:#315f4d;font-size:24px;cursor:pointer; }
+.sidebar-close:hover {background:#e8f2eb;}
+.learning-sidebar .practice-filters {
+  display:block;
+  margin:0 0 16px;
+  padding:14px 0 15px;
+  border:0;
+  border-bottom:1px solid #e0eae3;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.learning-sidebar .practice-filters .filter-title{display:none;}
+.learning-sidebar .filter-controls {display:flex;flex-direction:column;align-items:stretch;gap:11px;min-width:0;max-width:none;width:100%;}
+.learning-sidebar .filter-field, .learning-sidebar .filter-mode-field,.learning-sidebar .filter-value-field {width:100%;flex:0 0 auto;min-width:0;}
+.learning-sidebar .filter-field select {width:100%;max-width:100%;height:42px;font-size:13px;padding:8px 28px 8px 10px;}
+.learning-sidebar .filter-summary {display:block;width:100%;margin:12px 0 0;text-align:center;white-space:normal;line-height:1.4;border-radius:10px;font-size:12px;}
+.sidebar-settings {border-bottom:1px solid #e0eae3;padding:0 0 15px;margin-bottom:14px;}
+.sidebar-settings h3,.sidebar-questions-section>h3 {margin:0 0 10px;color:#174735;font-size:13px;font-weight:800;letter-spacing:.02em;}
+.learning-sidebar .text-size-controls {display:grid;grid-template-columns:1fr 44px 45px 44px;gap:7px;align-items:center;margin:0 0 10px;color:#496e5c;font-size:12px;}
+.learning-sidebar .text-size-controls>span {grid-column:1/-1;font-size:12px;font-weight:700;}
+.learning-sidebar #decrease-text,.learning-sidebar #increase-text {width:42px;min-width:0;padding:0;font-weight:800;}
+.learning-sidebar #text-size-value {grid-column:3;min-width:0;text-align:center;font-weight:750;}
+.learning-sidebar #reset-text {grid-column:1;grid-row:2;width:100%;min-width:0;font-size:12px;padding:0 7px;}
+.learning-sidebar #decrease-text {grid-column:2;grid-row:2;}
+.learning-sidebar #increase-text {grid-column:4;grid-row:2;}
+.learning-sidebar #sound-toggle {display:block;width:100%;margin:0;padding:8px;border:1px solid #d6e5da;border-radius:8px;background:#f8fbf7;font-size:12px;font-weight:750;color:#1b5745;}
+.sidebar-questions-section {min-width:0;}
+.learning-sidebar .question-navigator { display:block;position:static;max-height:none;min-height:0;padding:0;border:0;overflow:visible; }
+.learning-sidebar .question-navigator>nav {max-height:min(44dvh,460px);min-height:140px;overflow-y:auto;overflow-x:hidden;padding:2px 3px 12px;}
+/* Requested Paper 2 question grid: five equal columns, including mobile drawer. */
+.learning-sidebar .question-nav-list {display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:5px !important;}
+.learning-sidebar .question-nav-item {min-width:0;min-height:44px;padding:5px 2px;border:1px solid #d6e4d8;border-radius:8px;background:#f8faf7;font-size:12px;cursor:pointer;}
+.learning-sidebar .question-nav-number {width:27px;height:27px;font-size:12px;}
+.learning-sidebar .question-nav-status {font-size:10px;}
+.learning-sidebar .paper4-nav {display:block;position:static;min-width:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;}
+.learning-sidebar .paper4-navlist {display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;overflow:visible;padding:0;}
+.learning-sidebar .paper4-navitem {min-height:58px;min-width:0;max-width:none;font-size:15px;}
+.learning-sidebar .paper4-nav h2 {font-size:13px;margin:0 0 10px;}
+.learning-sidebar .paper4-nav-description {font-size:11px;}
+.learning-content {min-width:0;}
+.learning-toolbar {display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:10px 15px;border:1px solid #d5e5d9;border-radius:14px;background:rgba(255,254,250,.94);box-shadow:0 3px 15px rgba(16,48,38,.04);}
+.learning-toolbar .library-hamburger {width:43px;height:43px;flex:0 0 43px;min-width:43px;margin:0;border:1px solid #b7d0c1;border-radius:10px;background:#eef5ee;color:#1a5d47;cursor:pointer;}
+.learning-toolbar .library-hamburger svg{width:23px;height:23px;}
+.learning-toolbar .library-hamburger:hover,.learning-toolbar .library-hamburger:focus-visible {color:#fff;background:#1e654f;}
+.learning-toolbar-copy {display:flex;flex-direction:column;gap:2px;min-width:0;}
+.learning-toolbar-copy strong {color:#174735;font-size:14px;}
+.learning-toolbar-copy span {color:#688071;font-size:12px;overflow-wrap:anywhere;}
+.sidebar-quiz-layout {display:block !important;grid-template-columns:none !important;grid-template-areas:none !important;}
+.sidebar-quiz-layout .quiz {display:block;grid-area:auto;min-width:0;}
+.sidebar-paper4-workspace {display:block !important;grid-template-columns:none !important;}
+.sidebar-paper4-workspace .paper4-main {display:block;min-width:0;}
+.learning-sidebar-backdrop {display:none;border:0;background:transparent;}
+
+/* Honor the hidden state when switching paper types; do not show both quizzes together. */
+.sidebar-paper4-workspace[hidden],.sidebar-quiz-layout[hidden] {display:none !important;}
+/* Text adjustor affects both the Paper 2 MCQ and Paper 4 written-answer workspace. */
+#paper4-workspace {font-size:calc(16px * var(--quiz-scale, 1));}
+#paper4-workspace .paper4-hero p,#paper4-workspace .paper4-prompt {font-size:1em;}
+#paper4-workspace .paper4-hero h1 {font-size:clamp(1.5em,2.15em,2.25em);}
+#paper4-workspace .paper4-panel h2 {font-size:1.8em;}
+#paper4-workspace .paper4-block h3 {font-size:1.16em;}
+#paper4-workspace .paper4-part-title label {font-size:1em;}
+#paper4-workspace .paper4-mark {font-size:.84em;}
+#paper4-workspace .paper4-input {font-size:1em;}
+#paper4-workspace .paper4-feedback,#paper4-workspace .paper4-feedback p,#paper4-workspace .paper4-answer {font-size:.92em;}
+#paper4-workspace .paper4-help {font-size:.85em;}
+#paper4-workspace .paper4-concept summary {font-size:.98em;}
+#paper4-workspace .paper4-actions button {font-size:.90em;}
+#paper4-workspace .paper4-table-note {font-size:.85em;}
+#paper4-workspace .paper4-bonding {font-size:.82em;}
+#paper4-workspace .paper4-part {overflow-wrap:anywhere;}
+@media(max-width:1040px) {
+  :root {--sidebar-width:290px;}
+}
+@media(max-width:900px) {
+  .learning-shell {grid-template-columns:minmax(0,1fr) !important;}
+  .learning-sidebar {
+    display:block !important;
+    position:fixed;
+    z-index:65;
+    inset:0 auto 0 0;
+    top:0;
+    bottom:0;
+    width:min(90vw,350px);
+    max-height:none;
+    height:100dvh;
+    border-radius:0 18px 18px 0;
+    padding:19px 15px 25px;
+    box-shadow:15px 0 40px rgba(13,44,31,.22);
+    transform:translateX(-107%);
+    visibility:hidden;
+    transition:transform .22s ease,visibility .22s ease;
+  }
+  .learning-shell.sidebar-open>.learning-sidebar {transform:translateX(0);visibility:visible;}
+  .learning-sidebar-backdrop {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:64;
+    background:rgba(9,33,23,.42);
+    cursor:pointer;
+  }
+  .learning-shell.sidebar-open>.learning-sidebar-backdrop {display:block;}
+  .learning-sidebar .question-navigator>nav {max-height:45dvh;}
+  .learning-toolbar {padding:9px 12px;margin-bottom:13px;}
+}
+@media (max-width:560px) {
+  .learning-toolbar .library-hamburger {width:40px;min-width:40px;height:40px;flex-basis:40px;}
+  .learning-sidebar .paper4-navlist {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .learning-sidebar .paper4-navitem {min-width:0;}
+  .learning-sidebar .filter-controls {width:100%;}
+  #paper4-workspace .paper4-panel h2 {font-size:1.48em;}
+  #paper4-workspace .paper4-hero h1 {font-size:1.62em;}
+}
+@media(prefers-reduced-motion:reduce) {.learning-sidebar {transition:none !important;}}
+
+/* May/June 2025 Paper 22 original exam question visuals */
+.mj25-22-original{margin:14px 0 20px;max-width:100%;border:1px solid #d8e3d8;border-radius:12px;padding:12px;background:rgba(255,255,255,.96);}
+.mj25-22-original img{display:block;width:100%;height:auto;object-fit:contain;border-radius:4px;background:#fff;}
+.mj25-22-original figcaption{margin-top:10px;color:#587267;font-size:.83em;}
+.feedback .explanation-photo{margin-top:16px;border:1px solid #d7e4da;border-radius:10px;padding:14px;background:#fff;}
+.feedback .explanation-photo img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;}
+.feedback .explanation-photo figcaption{margin-top:8px;color:#577469;font-size:.82em;}
+
+/* Main question navigator (numbers only): one full-width group per paper;
+   its own 3-column number grid replaces the former per-subquestion 2-col grid. */
+.learning-sidebar .paper4-navlist {
+  display:block !important;
+  grid-template-columns:none !important;
+  max-height:340px;
+  overflow-y:auto;
+}
+.learning-sidebar .p4-nav-main-numbers {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+.learning-sidebar .p4-nav-main-numbers .paper4-navitem {
+  min-height:44px;
+  min-width:0;
+  width:100%;
+  font-size:16px;
+  padding:7px 2px;
+}
+@media (max-width:900px){
+  .learning-sidebar .paper4-navlist {max-height:45dvh;}
+  .learning-sidebar .p4-nav-main-numbers {grid-template-columns:repeat(4,minmax(0,1fr));}
+}
+
+/* Keep original exam screenshots free of the oversized page watermark. */
+body.paper4-active::after{display:none!important;}
+
+
+/* 2026-11-22: Floating, foremost library drawer for ALL three papers. */
+.learning-shell,.learning-shell.sidebar-closed{display:block!important;grid-template-columns:none!important;}
+.learning-content{width:100%;min-width:0;}
+#learning-sidebar{
+  display:block!important;position:fixed!important;
+  inset:0 auto 0 0!important;top:0!important;bottom:0!important;
+  width:min(88vw,370px)!important;max-width:min(88vw,370px)!important;
+  height:100dvh!important;max-height:100dvh!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  padding:20px 17px 30px!important;
+  margin:0!important;transform:translateX(-108%)!important;
+  visibility:hidden!important;pointer-events:none!important;
+  border-radius:0 22px 22px 0!important;
+  border:1px solid rgba(224,244,231,.75)!important;
+  background:rgba(252,255,251,.91)!important;
+  box-shadow:14px 0 45px rgba(13,42,30,.22)!important;
+  backdrop-filter:blur(25px) saturate(1.15)!important;
+  -webkit-backdrop-filter:blur(25px) saturate(1.15)!important;
+  z-index:2147482300!important;
+  transition:transform .22s ease,visibility .22s!important;
+}
+.learning-shell.sidebar-open>#learning-sidebar{
+  transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important;
+}
+#learning-sidebar-backdrop{display:none!important;position:fixed!important;inset:0!important;
+  z-index:2147482200!important;background:rgba(6,28,19,.35)!important;
+  backdrop-filter:blur(2px);border:0;cursor:pointer;}
+.learning-shell.sidebar-open>#learning-sidebar-backdrop{display:block!important;}
+/* The single trigger never scrolls away, including when viewing long QP pages. */
+#toggle-navigator.library-hamburger{
+  display:grid!important;place-items:center!important;
+  position:fixed!important;left:max(16px,env(safe-area-inset-left))!important;
+  bottom:max(20px,env(safe-area-inset-bottom))!important;
+  top:auto!important;right:auto!important;
+  width:54px!important;height:54px!important;min-width:54px!important;
+  margin:0!important;padding:0!important;
+  border-radius:17px!important;border:1px solid rgba(255,255,255,.75)!important;
+  color:#175842!important;background:rgba(244,255,249,.87)!important;
+  box-shadow:0 9px 26px rgba(14,45,34,.2),inset 0 1px rgba(255,255,255,.85)!important;
+  backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;
+  z-index:2147482400!important;cursor:pointer;
+}
+#toggle-navigator.library-hamburger:hover,#toggle-navigator.library-hamburger:focus-visible{
+  background:rgba(220,244,228,.98)!important;color:#174b38!important;
+}
+#toggle-navigator[aria-expanded="true"]{color:#fff!important;background:rgba(32,105,75,.96)!important;}
+body.library-drawer-open{overflow:hidden!important;}
+.learning-toolbar{padding-left:15px!important;}
+/* Paper 6: compact main-question navigator. */
+.p6-sidebar-hint{font-size:12px;color:#587466;line-height:1.5;margin:0 0 12px;}
+.p6-sidebar-nav{max-height:min(45dvh,500px);overflow-y:auto;padding:2px 2px 15px;scrollbar-width:thin;}
+.p6-sidebar-paper{padding:12px 0;border-bottom:1px solid #e0eae3;}
+.p6-sidebar-paper:first-child{padding-top:0;}
+.p6-sidebar-paper-title{display:block;font-size:11px;font-weight:750;color:#517365;margin-bottom:8px;}
+.p6-sidebar-question-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.p6-sidebar-question-list button{border:1px solid #cadfce;border-radius:10px;background:rgba(248,253,249,.94);
+  min-height:43px;padding:6px 4px;font:inherit;font-size:13px;font-weight:800;color:#275746;cursor:pointer;}
+.p6-sidebar-question-list button.is-current{background:#246c51;color:white;border-color:#246c51;}
+.p6-sidebar-question-list button:hover:not(.is-current){background:#e6f5eb;}
+.p6-workspace{font-size:calc(16px * var(--quiz-scale,1));max-width:1120px;}
+.p6-current-chapters{font-size:12px;color:#346b55;font-weight:750;padding:5px 9px;border-radius:9px;background:#ecf6ef;}
+#p6-paper-choice[hidden],#sidebar-paper6[hidden]{display:none!important;}
+/* Side drawer and periodic table are the only elements placed above glass annotator. */
+.periodic-modal{z-index:2147482600!important;}
+@media(max-width:600px){#learning-sidebar{width:min(92vw,370px)!important;max-width:min(92vw,370px)!important;}}
+@media(prefers-reduced-motion:reduce){#learning-sidebar{transition:none!important;}}
+/* Close is available in the drawer header; hide the floating launcher while open
+   so it cannot obscure the final question-navigation buttons. */
+#toggle-navigator[aria-expanded="true"]{opacity:0!important;pointer-events:none!important;}
+
+/* Paper 2 saved-progress controls and compact navigator windows. */
+.p2-progress-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:8px 0 12px;font-size:11px;color:#426a59;}
+.p2-progress-actions button,.p2-window-nav{font:inherit;font-size:11px;color:#245e49;background:rgba(255,255,255,.72);border:1px solid #c5dfcf;border-radius:9px;padding:7px 10px;cursor:pointer;}
+.p2-window-nav{margin:5px 0;width:100%;}.p2-nav-window-caption{font-size:11px;color:#426a59;margin:4px 0 10px;}

@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-23",
+  "paper2_mcqs": 1520,
+  "paper4_sets": 38,
+  "paper4_fields": 1981,
+  "paper4_statuses": {
+    "qp:exact": 1981,
+    "ms:exact": 1981
+  },
+  "js_files_checked": 29,
+  "pdfs_checked": 56,
+  "source_missing_or_bad": 0,
+  "errors": [],
+  "flagged_records_resolved": 73,
+  "qp_crops_regenerated": 15,
+  "qp_original_crops_visual_reviewed": 27,
+  "ms_rows_repaired": 31,
+  "paper6_sets": 39,
+  "paper6_pages": 387,
+  "source_errors": [],
+  "paper2_missing_source_pdfs": {
+    "qp": 6,
+    "ms": 24
+  },
+  "selector_sweep": {
+    "p2": {
+      "attempted": 38,
+      "passed": 38,
+      "failed": []
+    },
+    "p4": {
+      "attempted": 38,
+      "passed": 38,
+      "failed": []
+    },
+    "p6": {
+      "attempted": 39,
+      "passed": 39,
+      "failed": []
+    }
+  },
+  "note": "Runtime metadata comes from all 29 JavaScript files; the base paper4-part-sources.js alone contains a subset of sets."
+}
