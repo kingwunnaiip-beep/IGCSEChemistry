@@ -198,6 +198,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)p2StoreProg
 
 // Active library subset; answers are stored against the full question bank.
 let visibleP2Indexes = questions.map((_,i)=>i);
+let p2LibraryIndexes = visibleP2Indexes;
 window.CHEMISTRY_PAPER2_META = questions.map(q=>({
   sourcePaper: q.sourcePaper || '0620/22/F/M/26',
   chapter: q.chapter, chapterId: q.chapterId, chapterIds: q.chapterIds
@@ -372,15 +373,26 @@ nextQuestionButton.addEventListener('click',()=>{
 window.addEventListener('chemistry-filter-change',event=>{
   const {type,mode,value}=event.detail||{};
   if(type!=='paper2') return;
-  visibleP2Indexes=questions.map((q,i)=>({q,i})).filter(({q})=>{
+  p2LibraryIndexes=questions.map((q,i)=>({q,i})).filter(({q})=>{
     if(value==='all')return true;
     if(mode==='paper')return (q.sourcePaper||'0620/22/F/M/26')===value;
     return window.chemistryHasChapter?.(q,value);
   }).map(x=>x.i);
+  applyP2Search();
+});
+let p2SearchTerm='';
+function applyP2Search(){
+  const term=p2SearchTerm.trim().toLowerCase();
+  visibleP2Indexes=p2LibraryIndexes.filter(i=>{
+    if(!term)return true;
+    const q=questions[i];
+    return [q.title,q.chapter,q.originalChapter,q.sourcePaper,q.paperNumber,q.sourceNumber,
+      ...(q.context?[q.context]:[]),...(q.options||[])].join(' ').toLowerCase().includes(term);
+  });
   if(!visibleP2Indexes.length)return;
   if(!visibleP2Indexes.includes(currentQuestionIndex))currentQuestionIndex=visibleP2Indexes[0];
   renderQuestion();
-});
+}
 document.getElementById('paper2-reset-progress')?.addEventListener('click',()=>{
   if(!window.confirm('Reset saved Paper 2 answers and scores for the current selection? This cannot be undone.'))return;
   visibleP2Indexes.forEach(i=>{questionStates[i].selected=null;questionStates[i].checked=false;});
