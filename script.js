@@ -195,6 +195,10 @@ function p2StoreProgress(immediate=false){
 function p2Status(message){const node=document.getElementById('paper2-save-status');if(node)node.textContent=message;}
 window.addEventListener('pagehide',()=>p2StoreProgress(true));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)p2StoreProgress(true);});
+document.getElementById('paper2-search')?.addEventListener('input',event=>{
+  p2SearchTerm=event.target.value;
+  applyP2Search();
+});
 
 // Active library subset; answers are stored against the full question bank.
 let visibleP2Indexes = questions.map((_,i)=>i);

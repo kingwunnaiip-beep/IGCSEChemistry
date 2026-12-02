@@ -261,6 +261,12 @@ body.library-drawer-open{overflow:hidden!important;}
 .p6-current-chapters{font-size:12px;color:#346b55;font-weight:750;padding:5px 9px;border-radius:9px;background:#ecf6ef;}
 #p6-paper-choice[hidden],#sidebar-paper6[hidden]{display:none!important;}
 /* Side drawer and periodic table are the only elements placed above glass annotator. */
+.sidebar-search-wrap{margin:0 0 8px;}
+.sidebar-search{width:100%;box-sizing:border-box;min-height:42px;border:1px solid #c5d9cd;border-radius:10px;background:#fff;color:#1d4637;padding:9px 11px;font:inherit;font-size:13px;outline:none;}
+.sidebar-search::placeholder{color:#7a9185;}
+.sidebar-search:focus{border-color:#5b9c78;box-shadow:0 0 0 3px rgba(91,156,120,.16);}
+.paper4-nav>.sidebar-search{margin:0 0 12px;}
+#sidebar-paper6>.sidebar-search{margin:0 0 10px;}
 .periodic-modal{z-index:2147482600!important;}
 @media(max-width:600px){#learning-sidebar{width:min(92vw,370px)!important;max-width:min(92vw,370px)!important;}}
 @media(prefers-reduced-motion:reduce){#learning-sidebar{transition:none!important;}}

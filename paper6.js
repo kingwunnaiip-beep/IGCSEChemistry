@@ -10,6 +10,7 @@
   const notes=$('p6-notes'), nav=$('p6-sidebar-nav'), info=$('p6-sidebar-hint');
   let visible=[], cursor=0, saveTimer=0, msPageChoices=[], msPageIndex=0;
   let filter={mode:'paper',value:bank[0].code};
+  let p6SearchTerm='';
   const chapters=window.CHEMISTRY_CHAPTERS||[];
   const key=(paper,page)=>'dr-king-wunna-0620-p6-notes-v1-'+paper.code.replaceAll('/','-')+'-page'+page.page;
   const selectedEntry=()=>visible[cursor];
@@ -112,6 +113,26 @@
     }
     render();
   }
+  $('paper6-search')?.addEventListener('input',event=>{
+    p6SearchTerm=event.target.value;
+    const term=p6SearchTerm.trim().toLowerCase();
+    if(!term){applyFilter(filter.mode,filter.value);return;}
+    applyFilter(filter.mode,filter.value);
+    visible=visible.filter(({setIndex,pageIndex})=>{
+      const p=bank[setIndex],page=p.qpPages[pageIndex];
+      const chapterNames=(page.chapterIds||[21]).map(id=>`Chapter ${id} ${chapters[id-1]?.title||''}`).join(' ');
+      return [p.code,p.label,`Question ${page.question}`,`Page ${page.page}`,chapterNames].join(' ').toLowerCase().includes(term);
+    });
+    cursor=0;
+    if(!visible.length){
+      info.textContent='No Paper 6 questions match this search.';
+      nav.innerHTML='';
+      $('p6-prev').disabled=true;$('p6-next').disabled=true;
+      $('p6-question-image').removeAttribute('src');
+      return;
+    }
+    render();
+  });
   picker.addEventListener('change',()=>{
     const on6=picker.value==='paper6';
     region.hidden=!on6;

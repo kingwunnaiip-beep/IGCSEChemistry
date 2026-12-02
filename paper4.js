@@ -961,16 +961,31 @@
   function filterP4(mode,value){
     currentFilter={mode,value};
     const old=visibleP4Entries[visibleP4Position];
-    visibleP4Entries=[];
+    let libraryEntries=[];
     for(const paper of ['paper41','paper42','paper43','paper42fm','paper42fm25','paper41on24','paper41on25','paper42on25','paper43on25','paper41mj25','paper42mj25','paper43mj25',...Object.keys(extraBanks)]){
       if(mode==='paper' && value!=='all' && value!==paper)continue;
       bankFor(paper).forEach((q,index)=>{
         getParts(q).forEach(part=>{
           if(mode==='topic' && value!=='all' && !partChapters(paper,part.id).some(id=>String(id)===String(value)))return;
-          visibleP4Entries.push({paper,index,partId:part.id});
+          libraryEntries.push({paper,index,partId:part.id});
         });
       });
     }
+    window.CHEMISTRY_P4_LIBRARY_ENTRIES=libraryEntries;
+    applyP4Search();
+  }
+  let p4SearchTerm='';
+  function applyP4Search(){
+    const term=p4SearchTerm.trim().toLowerCase();
+    const library=window.CHEMISTRY_P4_LIBRARY_ENTRIES||visibleP4Entries;
+    const old=visibleP4Entries[visibleP4Position];
+    visibleP4Entries=library.filter(entry=>{
+      if(!term)return true;
+      const q=bankFor(entry.paper)[entry.index],part=findPart(entry),src=partSource(entry.paper,part.id);
+      return [paperCode(entry.paper),q.topic,q.intro,part.label,part.answer,part.note,src?.reference,
+        ...(src?.chapterIds?.map(id=>'Chapter '+id+' '+(window.CHEMISTRY_CHAPTERS?.[id-1]?.title||''))||[])]
+        .join(' ').toLowerCase().includes(term);
+    });
     if(!visibleP4Entries.length){
       $('paper4-source-note').textContent='No subquestions match this chapter.';
       $('paper4-blocks').innerHTML='';
@@ -1335,6 +1350,10 @@
   window.addEventListener('chemistry-filter-change',event=>{
     const {type,mode,value}=event.detail||{};
     if(type==='paper4')filterP4(mode,value);
+  });
+  $('paper4-search')?.addEventListener('input',event=>{
+    p4SearchTerm=event.target.value;
+    applyP4Search();
   });
   $('paper4-blocks').addEventListener('input',e=>{
     if(!e.target.matches('[data-p4-id]')) return;
