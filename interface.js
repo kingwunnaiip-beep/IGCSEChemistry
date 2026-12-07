@@ -46,11 +46,6 @@
   backdrop?.addEventListener('click',close);
   document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&open)close();});
   paperSelect.addEventListener('change',()=>{updatePaperType();close();});
-  ['filter-value','filter-mode'].forEach(id=>$(id)?.addEventListener('change',()=>{
-    // Keep sidebar open when changing mode to permit the second choice;
-    // selecting a specific paper/chapter returns to the practice view.
-    if(id==='filter-value')close();
-  }));
   ['question-nav-list','paper4-nav','p6-sidebar-nav'].forEach(id=>$(id)?.addEventListener('click',ev=>{
     if(ev.target.closest('button'))close();
   }));
@@ -59,6 +54,9 @@
     $('sidebar-paper2').hidden=type!=='paper2';
     $('sidebar-paper4').hidden=type!=='paper4';
     $('sidebar-paper6').hidden=type!=='paper6';
+    $('toolbar-paper2-search').hidden=type!=='paper2';
+    $('toolbar-paper4-search').hidden=type!=='paper4';
+    $('toolbar-paper6-search').hidden=type!=='paper6';
     syncSize();
   }
   function syncSize(){

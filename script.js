@@ -15,10 +15,12 @@
 		const progressTrack = document.querySelector("#progress-track");
 		const progressValue = document.querySelector("#progress-value");
 		const questionTitle = document.querySelector("#question-title");
+		const questionFlagToggle = document.querySelector("#question-flag-toggle");
 		const questionContext = document.querySelector("#question-context");
 		const questionLegend = document.querySelector("#question-legend");
 		const answerOptions = document.querySelector("#answer-options");
 		const nextQuestionButton = document.querySelector("#next-question-button");
+		const skipQuestionButton = document.querySelector("#skip-question-button");
 		const graphMeasurements = [
 			{ intensity: 1, oxygen: 2.5, x: 135, y: 234 },
 			{ intensity: 4, oxygen: 7, x: 277, y: 126 },
@@ -177,14 +179,16 @@ const questionStates = questions.map((q,i) => {
   const code=q.sourcePaper+'#'+q.sourceNumber;
   const saved=p2Stored[code];
   const selected=['A','B','C','D'].includes(saved?.selected)?saved.selected:null;
-  return {selected,checked:Boolean(selected&&saved?.checked===true)};
+  return {selected,checked:Boolean(selected&&saved?.checked===true),skipped:Boolean(saved?.skipped),flagged:Boolean(saved?.flagged)};
 });
 function p2StoreProgress(immediate=false){
   if(!p2StorageOK){p2Status('Autosave unavailable · check browser storage');return;}
   clearTimeout(p2SaveTimeout);
   const commit=()=>{
     const out={};questionStates.forEach((st,i)=>{
-      if(st.selected)out[questions[i].sourcePaper+'#'+questions[i].sourceNumber]={selected:st.selected,checked:st.checked};
+      if(st.selected||st.skipped||st.flagged)out[questions[i].sourcePaper+'#'+questions[i].sourceNumber]={
+        ...(st.selected?{selected:st.selected}:{}),checked:st.checked,skipped:st.skipped,flagged:st.flagged
+      };
     });
     try{localStorage.setItem(P2_PROGRESS_KEY,JSON.stringify(out));p2Status('✓ Progress saved locally');}
     catch(_){p2Status('Not saved · browser storage unavailable or full');}
@@ -224,9 +228,12 @@ function renderQuestionNavigator() {
   questionNavList.innerHTML = heading+before+visibleP2Indexes.slice(start,end).map(i => {
     const q=questions[i];
     const s=questionStates[i];
-    const status=s.checked ? (s.selected===q.correct ? 'Correct':'Incorrect') : s.selected ? 'Selected':'Not started';
-    const cls=s.checked ? (s.selected===q.correct?' is-correct':' is-wrong') : '';
-    return `<button class="question-nav-item${cls}" type="button" data-question-index="${i}" aria-label="${q.sourcePaper} Question ${q.sourceNumber}: ${status}" title="${q.sourcePaper} · ${q.chapter}: ${status}" ${i===currentQuestionIndex?'aria-current="step"':''}><span class="question-nav-number">${q.paperNumber}</span>${s.checked?`<span class="question-nav-status" aria-hidden="true">${s.selected===q.correct?'✓':'✕'}</span>`:''}</button>`;
+    const status=s.checked ? (s.selected===q.correct ? 'Correct':'Incorrect') : s.skipped ? 'Skipped' : 'Unfinished';
+    const cls=s.checked ? (s.selected===q.correct?' is-correct':' is-wrong') : s.skipped?' is-skipped':'';
+    const mark=s.checked?`<span class="question-nav-status" aria-hidden="true">${s.selected===q.correct?'✓':'✕'}</span>`:'';
+    const flagMark=`<span class="question-nav-flag-mark${s.flagged?' is-flagged':''}" aria-hidden="true">${s.flagged?'★':'☆'}</span>`;
+    const flaggedLabel=s.flagged?', flagged':'';
+    return `<button class="question-nav-item${cls}" type="button" data-question-index="${i}" aria-label="${q.sourcePaper} Question ${q.sourceNumber}: ${status}${flaggedLabel}" title="${q.sourcePaper} · ${q.chapter}: ${status}${flaggedLabel}" ${i===currentQuestionIndex?'aria-current="step"':''}><span class="question-nav-number">${q.paperNumber}</span>${mark}${flagMark}</button>`;
   }).join('')+after;
 }
 function score() {return questionStates.filter((s,i)=>s.checked&&s.selected===questions[i].correct).length;}
@@ -267,6 +274,10 @@ function renderQuestion() {
   const q=questions[currentQuestionIndex],s=questionStates[currentQuestionIndex];
   questionCount.textContent=`Quiz Q${q.paperNumber} · ${visibleP2Position()+1} of ${visibleP2Indexes.length} in this selection`;
   chapterTag.textContent=q.chapter;
+  questionFlagToggle?.setAttribute('aria-pressed',String(s.flagged));
+  questionFlagToggle?.setAttribute('aria-label',s.flagged?'Unflag this question':'Flag this question');
+  questionFlagToggle?.setAttribute('title',s.flagged?'Unflag this question':'Flag this question');
+  if(questionFlagToggle)questionFlagToggle.innerHTML=`<span aria-hidden="true">${s.flagged?'★':'☆'}</span>`;
   chapterTag.title=`Printed coursebook p.${q.chapterPage} · ${q.originalChapter}`;
   questionPaper.hidden=false;
   if (q.sourcePaper && Number.isInteger(q.sourceNumber)) {
@@ -313,6 +324,7 @@ function renderQuestion() {
   selectionHint.textContent=s.checked?'Answer checked':s.selected?'Ready to check':'Select an option to continue';
   if(s.checked)showQuestionFeedback(q,s); else {feedback.className='feedback';feedback.textContent='';}
   nextQuestionButton.hidden=!s.checked;
+  skipQuestionButton.hidden=s.checked;
   nextQuestionButton.textContent=visibleP2Position()===visibleP2Indexes.length-1 ? (p2AllChecked()?'Restart selection':'Review unanswered') : 'Next question';
   renderQuestionNavigator();
   showScore();
@@ -330,7 +342,19 @@ questionNavList.addEventListener('click',e=>{
   const batch=e.target.closest('[data-p2-window]');
   if(batch){currentQuestionIndex=visibleP2Indexes[Number(batch.dataset.p2Window)];renderQuestion();questionTitle.focus();return;}
   const button=e.target.closest('[data-question-index]');if(!button)return;
-  currentQuestionIndex=Number(button.dataset.questionIndex);renderQuestion();questionTitle.focus();
+  const next=Number(button.dataset.questionIndex);
+  if(next!==currentQuestionIndex)markP2Skipped(currentQuestionIndex);
+  currentQuestionIndex=next;renderQuestion();questionTitle.focus();
+});
+function markP2Skipped(index){
+  const state=questionStates[index];
+  if(state&&!state.checked&&!state.skipped){state.skipped=true;p2StoreProgress();}
+}
+questionFlagToggle?.addEventListener('click',()=>{
+  const state=questionStates[currentQuestionIndex];
+  state.flagged=!state.flagged;
+  p2StoreProgress();
+  renderQuestion();
 });
 answerOptions.addEventListener('click',e=>{
   const row=e.target.closest('.paper-opt-row');
@@ -344,6 +368,7 @@ form.addEventListener('change',e=>{
   answerAnnouncement.textContent='';
   questionStates[currentQuestionIndex].selected=e.target.value;
   questionStates[currentQuestionIndex].checked=false;
+  questionStates[currentQuestionIndex].skipped=false;
   p2StoreProgress();
   checkButton.disabled=false;
   selectionHint.className='hint';selectionHint.textContent='Ready to check';
@@ -367,11 +392,24 @@ form.addEventListener('submit',e=>{
 nextQuestionButton.addEventListener('click',()=>{
  const pos=visibleP2Position();
  if(pos===visibleP2Indexes.length-1&&p2AllChecked()){
-  visibleP2Indexes.forEach(i=>{questionStates[i].selected=null;questionStates[i].checked=false;});
+  visibleP2Indexes.forEach(i=>{questionStates[i].selected=null;questionStates[i].checked=false;questionStates[i].skipped=false;});
   currentQuestionIndex=visibleP2Indexes[0];
+  p2StoreProgress();
  }else if(pos===visibleP2Indexes.length-1){
   currentQuestionIndex=visibleP2Indexes.find(i=>!questionStates[i].checked);
  }else currentQuestionIndex=visibleP2Indexes[pos+1];
+ renderQuestion();questionTitle.focus();
+});
+skipQuestionButton.addEventListener('click',()=>{
+ const state=questionStates[currentQuestionIndex];
+ if(state.checked)return;
+ state.selected=null;
+ state.skipped=true;
+ p2StoreProgress();
+ const pos=visibleP2Position();
+ const next=visibleP2Indexes.slice(pos+1).find(i=>!questionStates[i].checked)
+   ??visibleP2Indexes.slice(0,pos).find(i=>!questionStates[i].checked);
+ if(next!==undefined)currentQuestionIndex=next;
  renderQuestion();questionTitle.focus();
 });
 window.addEventListener('chemistry-filter-change',event=>{
@@ -387,19 +425,21 @@ window.addEventListener('chemistry-filter-change',event=>{
 let p2SearchTerm='';
 function applyP2Search(){
   const term=p2SearchTerm.trim().toLowerCase();
-  visibleP2Indexes=p2LibraryIndexes.filter(i=>{
+  const nextIndexes=p2LibraryIndexes.filter(i=>{
     if(!term)return true;
     const q=questions[i];
     return [q.title,q.chapter,q.originalChapter,q.sourcePaper,q.paperNumber,q.sourceNumber,
       ...(q.context?[q.context]:[]),...(q.options||[])].join(' ').toLowerCase().includes(term);
   });
+  if(!nextIndexes.includes(currentQuestionIndex))markP2Skipped(currentQuestionIndex);
+  visibleP2Indexes=nextIndexes;
   if(!visibleP2Indexes.length)return;
   if(!visibleP2Indexes.includes(currentQuestionIndex))currentQuestionIndex=visibleP2Indexes[0];
   renderQuestion();
 }
 document.getElementById('paper2-reset-progress')?.addEventListener('click',()=>{
-  if(!window.confirm('Reset saved Paper 2 answers and scores for the current selection? This cannot be undone.'))return;
-  visibleP2Indexes.forEach(i=>{questionStates[i].selected=null;questionStates[i].checked=false;});
+  if(!window.confirm('Reset saved Paper 2 answers, scores, skipped status, and flags for the current selection? This cannot be undone.'))return;
+  visibleP2Indexes.forEach(i=>{questionStates[i].selected=null;questionStates[i].checked=false;questionStates[i].skipped=false;questionStates[i].flagged=false;});
   p2StoreProgress(true);renderQuestion();
 });
 p2Status(p2StorageOK?'Autosave on · this browser':'Autosave unavailable · check browser storage');

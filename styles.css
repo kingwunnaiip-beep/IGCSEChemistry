@@ -1780,6 +1780,10 @@
 /* Quick periodic table reference beside navigation toggle */
 .question-header-actions { display:flex;align-items:center;gap:6px;flex:0 0 auto; }
 .question-header .question-header-actions .panel-toggle { margin-left:0; }
+.question-header .question-flag-toggle {display:inline-grid;width:37px;min-width:37px;height:35px;place-items:center;padding:0;border:1px solid #c9d8d0;border-radius:7px;color:#71877a;background:#fffefa;font-size:23px;line-height:1;cursor:pointer;}
+.question-header .question-flag-toggle[aria-pressed="true"] {border-color:#8ab7e3;color:#1673d1;background:#edf6ff;}
+.question-header .question-flag-toggle:hover {border-color:#8ab7e3;color:#1673d1;}
+.question-header .question-flag-toggle:focus-visible {outline:3px solid #71bfa7;outline-offset:2px;}
 .question-header .periodic-table-toggle { display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:35px;padding:0 10px;border:1px solid #bad0c5;border-radius:7px;color:#19583e;background:#eef8f1;font:700 12px/1.2 inherit;white-space:nowrap;cursor:pointer; }
 .question-header .periodic-table-toggle svg { width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round; }
 .question-header .periodic-table-toggle:hover { background:#e2f1e8; }

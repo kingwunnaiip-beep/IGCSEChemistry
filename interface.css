@@ -46,21 +46,6 @@ body::after {
 .learning-sidebar-heading strong {font-size:18px;line-height:1.2;color:#174735;}
 .sidebar-close { display:grid;place-items:center;width:32px;height:32px;border:1px solid #d6e5da;border-radius:9px;background:#f5f9f4;color:#315f4d;font-size:24px;cursor:pointer; }
 .sidebar-close:hover {background:#e8f2eb;}
-.learning-sidebar .practice-filters {
-  display:block;
-  margin:0 0 16px;
-  padding:14px 0 15px;
-  border:0;
-  border-bottom:1px solid #e0eae3;
-  border-radius:0;
-  background:transparent;
-  box-shadow:none;
-}
-.learning-sidebar .practice-filters .filter-title{display:none;}
-.learning-sidebar .filter-controls {display:flex;flex-direction:column;align-items:stretch;gap:11px;min-width:0;max-width:none;width:100%;}
-.learning-sidebar .filter-field, .learning-sidebar .filter-mode-field,.learning-sidebar .filter-value-field {width:100%;flex:0 0 auto;min-width:0;}
-.learning-sidebar .filter-field select {width:100%;max-width:100%;height:42px;font-size:13px;padding:8px 28px 8px 10px;}
-.learning-sidebar .filter-summary {display:block;width:100%;margin:12px 0 0;text-align:center;white-space:normal;line-height:1.4;border-radius:10px;font-size:12px;}
 .sidebar-settings {border-bottom:1px solid #e0eae3;padding:0 0 15px;margin-bottom:14px;}
 .sidebar-settings h3,.sidebar-questions-section>h3 {margin:0 0 10px;color:#174735;font-size:13px;font-weight:800;letter-spacing:.02em;}
 .learning-sidebar .text-size-controls {display:grid;grid-template-columns:1fr 44px 45px 44px;gap:7px;align-items:center;margin:0 0 10px;color:#496e5c;font-size:12px;}
@@ -76,7 +61,14 @@ body::after {
 .learning-sidebar .question-navigator>nav {max-height:min(44dvh,460px);min-height:140px;overflow-y:auto;overflow-x:hidden;padding:2px 3px 12px;}
 /* Requested Paper 2 question grid: five equal columns, including mobile drawer. */
 .learning-sidebar .question-nav-list {display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr)) !important;gap:5px !important;}
-.learning-sidebar .question-nav-item {min-width:0;min-height:44px;padding:5px 2px;border:1px solid #d6e4d8;border-radius:8px;background:#f8faf7;font-size:12px;cursor:pointer;}
+.learning-sidebar .question-nav-item {min-width:0;min-height:44px;padding:5px 2px;border:1px solid #d6e4d8;border-radius:8px;background:#fff;font-size:12px;cursor:pointer;}
+.learning-sidebar .question-nav-item:not(.is-correct):not(.is-wrong):not(.is-skipped){background:#fff;}
+.learning-sidebar .question-nav-item.is-skipped {border-color:#e5c95d;background:#fff3bf;color:#68520b;}
+.learning-sidebar .question-nav-item.is-correct {border-color:#91c5a1;background:#e4f4e8;color:#194d2b;}
+.learning-sidebar .question-nav-item.is-wrong {border-color:#e3a09b;background:#fde9e7;color:#842f2a;}
+.learning-sidebar .question-nav-item {position:relative;}
+.learning-sidebar .question-nav-flag-mark {position:absolute;right:3px;bottom:1px;color:#9aa99f;font-size:12px;line-height:1;text-shadow:0 0 2px #fff;pointer-events:none;}
+.learning-sidebar .question-nav-flag-mark.is-flagged {color:#1673d1;}
 .learning-sidebar .question-nav-number {width:27px;height:27px;font-size:12px;}
 .learning-sidebar .question-nav-status {font-size:10px;}
 .learning-sidebar .paper4-nav {display:block;position:static;min-width:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;}
@@ -85,13 +77,23 @@ body::after {
 .learning-sidebar .paper4-nav h2 {font-size:13px;margin:0 0 10px;}
 .learning-sidebar .paper4-nav-description {font-size:11px;}
 .learning-content {min-width:0;}
-.learning-toolbar {display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:10px 15px;border:1px solid #d5e5d9;border-radius:14px;background:rgba(255,254,250,.94);box-shadow:0 3px 15px rgba(16,48,38,.04);}
+.learning-toolbar {display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin:0 0 18px;padding:10px 15px;border:1px solid #d5e5d9;border-radius:14px;background:rgba(255,254,250,.94);box-shadow:0 3px 15px rgba(16,48,38,.04);}
 .learning-toolbar .library-hamburger {width:43px;height:43px;flex:0 0 43px;min-width:43px;margin:0;border:1px solid #b7d0c1;border-radius:10px;background:#eef5ee;color:#1a5d47;cursor:pointer;}
 .learning-toolbar .library-hamburger svg{width:23px;height:23px;}
 .learning-toolbar .library-hamburger:hover,.learning-toolbar .library-hamburger:focus-visible {color:#fff;background:#1e654f;}
-.learning-toolbar-copy {display:flex;flex-direction:column;gap:2px;min-width:0;}
+.learning-toolbar-copy {display:flex;flex:1 1 175px;flex-direction:column;gap:2px;min-width:155px;}
 .learning-toolbar-copy strong {color:#174735;font-size:14px;}
 .learning-toolbar-copy span {color:#688071;font-size:12px;overflow-wrap:anywhere;}
+.learning-toolbar-tools {display:flex;flex:1 1 700px;align-items:flex-end;justify-content:flex-end;gap:9px;min-width:0;}
+.toolbar-filter-controls {display:flex;flex:0 1 410px;align-items:flex-end;gap:8px;min-width:300px;}
+.toolbar-filter-controls .filter-field {display:flex;flex-direction:column;gap:4px;min-width:0;}
+.toolbar-filter-controls .filter-mode-field {flex:0 0 145px;}
+.toolbar-filter-controls .filter-value-field {flex:1 1 220px;}
+.toolbar-filter-controls label {color:#496e5c;font-size:11px;font-weight:700;line-height:1.2;}
+.toolbar-filter-controls select {width:100%;height:40px;min-width:0;padding:7px 28px 7px 10px;border:1px solid #c5d9cd;border-radius:9px;background:#fff;color:#1d4637;font:inherit;font-size:13px;}
+.toolbar-search-field {flex:1 1 220px;min-width:175px;}
+.toolbar-search-field[hidden] {display:none!important;}
+.toolbar-search-field .library-search {min-height:40px;}
 .sidebar-quiz-layout {display:block !important;grid-template-columns:none !important;grid-template-areas:none !important;}
 .sidebar-quiz-layout .quiz {display:block;grid-area:auto;min-width:0;}
 .sidebar-paper4-workspace {display:block !important;grid-template-columns:none !important;}
@@ -153,9 +155,13 @@ body::after {
 }
 @media (max-width:560px) {
   .learning-toolbar .library-hamburger {width:40px;min-width:40px;height:40px;flex-basis:40px;}
+  .learning-toolbar-tools {flex:1 1 100%;flex-wrap:wrap;justify-content:stretch;}
+  .toolbar-filter-controls {flex:1 1 100%;min-width:0;}
+  .toolbar-filter-controls .filter-mode-field {flex:0 0 130px;}
+  .toolbar-filter-controls .filter-value-field {flex:1 1 0;}
+  .toolbar-search-field {flex:1 1 100%;min-width:0;}
   .learning-sidebar .paper4-navlist {grid-template-columns:repeat(2,minmax(0,1fr));}
   .learning-sidebar .paper4-navitem {min-width:0;}
-  .learning-sidebar .filter-controls {width:100%;}
   #paper4-workspace .paper4-panel h2 {font-size:1.48em;}
   #paper4-workspace .paper4-hero h1 {font-size:1.62em;}
 }
@@ -260,13 +266,10 @@ body.library-drawer-open{overflow:hidden!important;}
 .p6-workspace{font-size:calc(16px * var(--quiz-scale,1));max-width:1120px;}
 .p6-current-chapters{font-size:12px;color:#346b55;font-weight:750;padding:5px 9px;border-radius:9px;background:#ecf6ef;}
 #p6-paper-choice[hidden],#sidebar-paper6[hidden]{display:none!important;}
-/* Side drawer and periodic table are the only elements placed above glass annotator. */
-.sidebar-search-wrap{margin:0 0 8px;}
-.sidebar-search{width:100%;box-sizing:border-box;min-height:42px;border:1px solid #c5d9cd;border-radius:10px;background:#fff;color:#1d4637;padding:9px 11px;font:inherit;font-size:13px;outline:none;}
-.sidebar-search::placeholder{color:#7a9185;}
-.sidebar-search:focus{border-color:#5b9c78;box-shadow:0 0 0 3px rgba(91,156,120,.16);}
-.paper4-nav>.sidebar-search{margin:0 0 12px;}
-#sidebar-paper6>.sidebar-search{margin:0 0 10px;}
+/* Toolbar search field and floating references. */
+.library-search{width:100%;box-sizing:border-box;min-height:42px;border:1px solid #c5d9cd;border-radius:10px;background:#fff;color:#1d4637;padding:9px 11px;font:inherit;font-size:13px;outline:none;}
+.library-search::placeholder{color:#7a9185;}
+.library-search:focus{border-color:#5b9c78;box-shadow:0 0 0 3px rgba(91,156,120,.16);}
 .periodic-modal{z-index:2147482600!important;}
 @media(max-width:600px){#learning-sidebar{width:min(92vw,370px)!important;max-width:min(92vw,370px)!important;}}
 @media(prefers-reduced-motion:reduce){#learning-sidebar{transition:none!important;}}

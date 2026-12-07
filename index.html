@@ -29,45 +29,33 @@
 </select>
 </div>
 </header>
-<main><div class="learning-shell" id="learning-shell"><aside aria-label="Practice library sidebar" class="learning-sidebar" id="learning-sidebar"><div class="learning-sidebar-heading"><div><span class="filter-eyebrow">CHEMISTRY PRACTICE</span><strong>Practice Library</strong></div><button aria-label="Close practice library" class="sidebar-close" id="close-learning-sidebar" type="button">×</button></div><section aria-label="Paper and topic filters" class="practice-filters" id="practice-filters">
-<div class="filter-title"><span class="filter-eyebrow">PRACTICE LIBRARY</span><strong>Find your questions</strong></div>
-<div class="filter-controls">
-<div class="filter-field filter-mode-field">
-<label for="filter-mode">Browse</label>
-<select aria-label="Browse by paper or textbook chapter" id="filter-mode">
-<option value="paper">By Paper</option>
-<option value="topic">By Chapter</option>
-</select>
-</div>
-<div class="filter-field filter-value-field">
-<label for="filter-value" id="filter-value-label">Past paper</label>
-<select aria-label="Choose a past paper" id="filter-value"><option value="all">All papers</option></select>
-</div>
-</div>
-<output aria-live="polite" class="filter-summary" id="filter-summary">960 questions · All papers</output>
-</section><section aria-label="Display and sound settings" class="sidebar-settings"><h3>Display settings</h3><div aria-label="Quiz text size" class="text-size-controls" role="group">
+<main><div class="learning-shell" id="learning-shell"><aside aria-label="Practice library sidebar" class="learning-sidebar" id="learning-sidebar"><div class="learning-sidebar-heading"><div><span class="filter-eyebrow">CHEMISTRY PRACTICE</span><strong>Practice Library</strong></div><button aria-label="Close practice library" class="sidebar-close" id="close-learning-sidebar" type="button">×</button></div>
+<output aria-live="polite" class="visually-hidden" id="filter-summary">960 questions · All papers</output>
+<section aria-label="Display and sound settings" class="sidebar-settings"><h3>Display settings</h3><div aria-label="Quiz text size" class="text-size-controls" role="group">
 <span>Text size</span>
 <button aria-label="Decrease quiz text size" id="decrease-text" type="button">A−</button>
 <output aria-live="polite" id="text-size-value">100%</output>
 <button aria-label="Increase quiz text size" id="increase-text" type="button">A+</button>
 <button id="reset-text" type="button">Reset</button>
-</div><button aria-label="Turn answer sounds off" aria-pressed="true" class="sound-toggle" id="sound-toggle" type="button">Sound: On</button></section><div class="sidebar-questions-section" id="sidebar-paper2"><h3>Paper 2 · Questions</h3><div class="sidebar-search-wrap"><label class="visually-hidden" for="paper2-search">Search Paper 2 questions</label><input id="paper2-search" class="sidebar-search" type="search" placeholder="Search Paper 2 questions..." autocomplete="off"/></div><div class="p2-progress-actions"><span id="paper2-save-status" role="status" aria-live="polite">Autosave on</span><button id="paper2-reset-progress" type="button">Reset saved progress</button></div><aside aria-label="Question navigator" class="question-navigator" id="question-navigator">
+</div><button aria-label="Turn answer sounds off" aria-pressed="true" class="sound-toggle" id="sound-toggle" type="button">Sound: On</button></section><div class="sidebar-questions-section" id="sidebar-paper2"><h3>Paper 2 · Questions</h3><div class="p2-progress-actions"><span id="paper2-save-status" role="status" aria-live="polite">Autosave on</span><button id="paper2-reset-progress" type="button">Reset saved progress</button></div><aside aria-label="Question navigator" class="question-navigator" id="question-navigator">
 
 
 <nav aria-label="Quiz questions" tabindex="0">
 <div class="question-nav-list" id="question-nav-list"></div>
 </nav>
 </aside></div><div class="sidebar-questions-section" hidden="" id="sidebar-paper4"><aside aria-label="Paper 4 question navigator" class="paper4-nav">
-<label class="visually-hidden" for="paper4-search">Search Paper 4 questions</label><input id="paper4-search" class="sidebar-search" type="search" placeholder="Search Paper 4 questions..." autocomplete="off"/>
 <h2 id="paper4-nav-heading">Paper 42 · Questions</h2><div class="paper4-navlist" id="paper4-nav"></div>
 <p class="paper4-help" id="paper4-nav-description">All six questions are available. Structured answers can be self-marked against marking points.</p>
 </aside></div><section class="sidebar-questions-section" id="sidebar-paper6" aria-label="Paper 6 question navigator" hidden>
-<h3>Paper 6 · Questions</h3><label class="visually-hidden" for="paper6-search">Search Paper 6 questions</label><input id="paper6-search" class="sidebar-search" type="search" placeholder="Search Paper 6 questions..." autocomplete="off"/><p class="p6-sidebar-hint" id="p6-sidebar-hint">Select a paper or chapter to browse its practical questions.</p>
+<h3>Paper 6 · Questions</h3><p class="p6-sidebar-hint" id="p6-sidebar-hint">Select a paper or chapter to browse its practical questions.</p>
 <nav id="p6-sidebar-nav" class="p6-sidebar-nav" aria-label="Paper 6 main questions"></nav>
 <select id="p6-paper-choice" hidden aria-hidden="true" tabindex="-1"></select>
 </section></aside><button aria-label="Close practice library" class="learning-sidebar-backdrop" id="learning-sidebar-backdrop" tabindex="-1" type="button"></button><div class="learning-content"><div class="learning-toolbar"><button aria-controls="learning-sidebar" aria-expanded="false" aria-label="Open practice library sidebar" class="panel-toggle library-hamburger" id="toggle-navigator" title="Show or hide practice library" type="button">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
-</button><div class="learning-toolbar-copy"><strong>Practice Library</strong><span id="toolbar-filter-summary">Browse by paper or textbook chapter</span></div></div>
+</button><div class="learning-toolbar-copy"><strong>Practice Library</strong><span id="toolbar-filter-summary">Browse by paper or textbook chapter</span></div><div aria-label="Practice question filters and search" class="learning-toolbar-tools" role="group"><div class="toolbar-filter-controls">
+<div class="filter-field filter-mode-field"><label for="filter-mode">Browse</label><select aria-label="Browse by paper or textbook chapter" id="filter-mode"><option value="paper">By Paper</option><option value="topic">By Chapter</option></select></div>
+<div class="filter-field filter-value-field"><label for="filter-value" id="filter-value-label">Past paper</label><select aria-label="Choose a past paper" id="filter-value"><option value="all">All papers</option></select></div>
+</div><div class="toolbar-search-field" id="toolbar-paper2-search"><label class="visually-hidden" for="paper2-search">Search Paper 2 questions</label><input id="paper2-search" class="library-search" type="search" placeholder="Search Paper 2 questions..." autocomplete="off"/></div><div class="toolbar-search-field" hidden id="toolbar-paper4-search"><label class="visually-hidden" for="paper4-search">Search Paper 4 questions</label><input id="paper4-search" class="library-search" type="search" placeholder="Search Paper 4 questions..." autocomplete="off"/></div><div class="toolbar-search-field" hidden id="toolbar-paper6-search"><label class="visually-hidden" for="paper6-search">Search Paper 6 questions</label><input id="paper6-search" class="library-search" type="search" placeholder="Search Paper 6 questions..." autocomplete="off"/></div></div></div>
 
 <div class="quiz-layout sidebar-quiz-layout" id="quiz-layout">
 
@@ -83,6 +71,7 @@
 </div>
 </div>
 <div aria-label="Quiz reference and navigation" class="question-header-actions" role="group">
+<button aria-label="Flag this question" aria-pressed="false" class="question-flag-toggle" id="question-flag-toggle" title="Flag this question" type="button"><span aria-hidden="true">☆</span></button>
 <button aria-controls="periodic-modal" aria-haspopup="dialog" aria-label="Open periodic table" class="periodic-table-toggle" id="open-periodic-table" title="Open periodic table" type="button">
 <svg aria-hidden="true" viewbox="0 0 24 24"><rect height="17" rx="2" width="19" x="2.5" y="3.5"></rect><path d="M2.5 9h19M9 3.5v17M15 9v11"></path><path d="M3 14.5h18"></path></svg><span class="periodic-button-label">Periodic Table</span>
 </button>
@@ -101,6 +90,7 @@
 </fieldset>
 <div class="actions">
 <button disabled="" id="check-button" type="submit">Check answer</button>
+<button id="skip-question-button" type="button">Skip question</button>
 <span class="hint" id="selection-hint">Select an option to continue</span>
 <button hidden="" id="next-question-button" type="button">Next question</button>
 </div>
