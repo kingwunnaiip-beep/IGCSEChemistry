@@ -2,6 +2,16 @@
 
 **Latest release, 21 November 2026.** Open `index.html` from the extracted `Chemistry_Paper2_Paper4` folder.
 
+## February/March 2023 source papers
+
+The original question papers and mark schemes for components 22, 42 and 62 are bundled in `source_papers/`:
+
+| Component | Question paper | Mark scheme |
+| --- | --- | --- |
+| 22 | [QP PDF](source_papers/0620_m23_qp_22.pdf) | [MS PDF](source_papers/0620_m23_ms_22.pdf) |
+| 42 | [QP PDF](source_papers/0620_m23_qp_42.pdf) | [MS PDF](source_papers/0620_m23_ms_42.pdf) |
+| 62 | [QP PDF](source_papers/0620_m23_qp_62.pdf) | [MS PDF](source_papers/0620_m23_ms_62.pdf) |
+
 - **Paper 2:** 1,120 multiple-choice questions in 28 sets (2022–2026), including four original 2022 papers with official answer keys. The May/June 2022 Paper 2 variants supplied are labelled **Core** by Cambridge; the February/March 2022 variant 22 is **Extended**. All four source question papers and mark schemes are bundled offline.
 - **Paper 4:** 28 structured-response papers, including 2022 February/March 42 and May/June 41, 42 and 43. Each new 2022 paper has an individual original question screenshot, answer field, official mark-scheme row (revealed after checking), main question passage, and links to its matching PDF pages. The new 2022 papers have 204 individually self-marked answer fields totaling 320 marks.
 - **Paper 6:** Four original 2022 Alternative to Practical papers (Feb/Mar 62; May/June 61, 62, 63) in an image-based practice viewer. Navigate original QP pages, type locally saved notes, and reveal published MS reference pages. **Paper 6 is a source viewer with self-marking, not an automatically graded or subquestion-level quiz.**
