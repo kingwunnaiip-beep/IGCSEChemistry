@@ -22,7 +22,7 @@
 			background:
 				radial-gradient(ellipse at 93% 8%, rgba(216, 233, 120, .28), transparent 26rem),
 				linear-gradient(135deg, #f4f6ef 0%, #edf2e8 100%);
-			font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+			font-family: var(--practice-font-family, "Avenir Next", Avenir, "Segoe UI", sans-serif);
 		}
 
 		.page {

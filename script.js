@@ -338,6 +338,69 @@ function updateTextSize(){
 decreaseTextButton.addEventListener('click',()=>{textScale=Math.max(0.8,Math.round((textScale-0.1)*10)/10);updateTextSize();});
 increaseTextButton.addEventListener('click',()=>{textScale=Math.min(2,Math.round((textScale+0.1)*10)/10);updateTextSize();});
 resetTextButton.addEventListener('click',()=>{textScale=defaultTextScale;updateTextSize();});
+(() => {
+  const toggle=document.getElementById('font-settings-toggle');
+  const panel=document.getElementById('font-settings-panel');
+  const choice=document.getElementById('practice-font-choice');
+  const customControls=document.getElementById('custom-font-controls');
+  const customInput=document.getElementById('custom-font-family');
+  const status=document.getElementById('font-settings-status');
+  const storageKey='chemistry-0620-practice-font-v1';
+  const stacks={
+    arial:'Arial, sans-serif',
+    verdana:'Verdana, sans-serif',
+    georgia:'Georgia, serif',
+    serif:'serif',
+    monospace:'monospace'
+  };
+  const validFamily=name=>/^[\p{L}\p{N}][\p{L}\p{N} _.-]{0,59}$/u.test(name.trim());
+  if(!toggle||!panel||!choice||!customControls||!customInput||!status)return;
+
+  function applyFont(preset,family='',save=true){
+    if(preset==='custom'&&!validFamily(family)){
+      status.textContent='Enter an installed font name using up to 60 letters, numbers, spaces, periods, underscores or hyphens.';
+      return false;
+    }
+    if(preset==='default')document.documentElement.style.removeProperty('--practice-font-family');
+    else {
+      const stack=preset==='custom'?`"${family.trim()}", "Avenir Next", Avenir, "Segoe UI", sans-serif`:stacks[preset];
+      if(!stack)return false;
+      document.documentElement.style.setProperty('--practice-font-family',stack);
+    }
+    const label=preset==='custom'?family.trim():preset==='default'?'Default':preset[0].toUpperCase()+preset.slice(1);
+    status.textContent=`Practice font: ${label}.`;
+    if(save){
+      try{localStorage.setItem(storageKey,JSON.stringify({preset,family:family.trim()}));}
+      catch(_){status.textContent=`Practice font applied for this visit; browser storage is unavailable.`;}
+    }
+    return true;
+  }
+
+  toggle.addEventListener('click',()=>{
+    panel.hidden=!panel.hidden;
+    toggle.setAttribute('aria-expanded',String(!panel.hidden));
+    if(!panel.hidden)choice.focus();
+  });
+  choice.addEventListener('change',()=>{
+    const custom=choice.value==='custom';
+    customControls.hidden=!custom;
+    if(custom){status.textContent='Enter an installed font name, then apply it.';customInput.focus();}
+    else applyFont(choice.value);
+  });
+  document.getElementById('apply-custom-font')?.addEventListener('click',()=>{
+    applyFont('custom',customInput.value);
+  });
+
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')||{};}catch(_){}
+  if(saved.preset==='custom'&&typeof saved.family==='string'&&validFamily(saved.family)){
+    choice.value='custom';customInput.value=saved.family;customControls.hidden=false;applyFont('custom',saved.family,false);
+  }else if(Object.hasOwn(stacks,saved.preset)){
+    choice.value=saved.preset;customControls.hidden=true;applyFont(saved.preset,'',false);
+  }else{
+    choice.value='default';customControls.hidden=true;applyFont('default','',false);
+  }
+})();
 questionNavList.addEventListener('click',e=>{
   const batch=e.target.closest('[data-p2-window]');
   if(batch){currentQuestionIndex=visibleP2Indexes[Number(batch.dataset.p2Window)];renderQuestion();questionTitle.focus();return;}
