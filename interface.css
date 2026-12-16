@@ -69,7 +69,13 @@ body::after {
 .learning-sidebar .font-settings-toggle:hover,.learning-sidebar .font-settings-toggle[aria-expanded="true"] {background:#e8f2eb;}
 .learning-sidebar .font-settings-panel {display:grid;gap:7px;margin:0 0 10px;padding:10px;border:1px solid #d6e5da;border-radius:9px;background:#fff;}
 .learning-sidebar .font-settings-panel label {color:#496e5c;font-size:11px;font-weight:700;line-height:1.2;}
-.learning-sidebar .font-settings-panel select,.learning-sidebar .font-settings-panel input {width:100%;min-width:0;min-height:36px;padding:7px 9px;border:1px solid #c5d9cd;border-radius:8px;background:#fff;color:#1d4637;font:inherit;font-size:12px;}
+.learning-sidebar .font-settings-panel select,.learning-sidebar .font-settings-panel input:not([type="range"]) {width:100%;min-width:0;min-height:36px;padding:7px 9px;border:1px solid #c5d9cd;border-radius:8px;background:#fff;color:#1d4637;font:inherit;font-size:12px;}
+.learning-sidebar .font-size-settings {display:grid;gap:8px;min-width:0;margin:3px 0 0;padding:9px;border:1px solid #e0eae3;border-radius:8px;}
+.learning-sidebar .font-size-settings legend {position:static;width:auto;height:auto;overflow:visible;clip:auto;padding:0 4px;color:#496e5c;font-size:11px;font-weight:800;}
+.learning-sidebar .font-size-setting {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;}
+.learning-sidebar .font-size-setting label {color:#496e5c;font-size:11px;font-weight:650;}
+.learning-sidebar .font-size-setting output {color:#315f4d;font-size:11px;font-variant-numeric:tabular-nums;}
+.learning-sidebar .font-size-setting input[type="range"] {grid-column:1/-1;width:100%;min-height:22px;margin:0;padding:0;accent-color:#1e654f;}
 .learning-sidebar .custom-font-controls {display:grid;gap:7px;}
 .learning-sidebar .custom-font-controls button {min-height:34px;padding:6px 9px;border:1px solid #c5dfcf;border-radius:8px;background:#eef5ee;color:#245e49;font:inherit;font-size:12px;font-weight:700;cursor:pointer;}
 .learning-sidebar #font-settings-status {color:#496e5c;font-size:11px;line-height:1.4;}
@@ -132,7 +138,7 @@ body::after {
 /* Honor the hidden state when switching paper types; do not show both quizzes together. */
 .sidebar-paper4-workspace[hidden],.sidebar-quiz-layout[hidden] {display:none !important;}
 /* Text adjustor affects both the Paper 2 MCQ and Paper 4 written-answer workspace. */
-#paper4-workspace {font-size:calc(16px * var(--quiz-scale, 1));}
+#paper4-workspace {font-size:var(--practice-body-size,calc(16px * var(--quiz-scale, 1)));}
 #paper4-workspace .paper4-hero p,#paper4-workspace .paper4-prompt {font-size:1em;}
 #paper4-workspace .paper4-hero h1 {font-size:clamp(1.5em,2.15em,2.25em);}
 #paper4-workspace .paper4-panel h2 {font-size:1.8em;}
@@ -292,7 +298,7 @@ body.library-drawer-open{overflow:hidden!important;}
   min-height:43px;padding:6px 4px;font:inherit;font-size:13px;font-weight:800;color:#275746;cursor:pointer;}
 .p6-sidebar-question-list button.is-current{background:#246c51;color:white;border-color:#246c51;}
 .p6-sidebar-question-list button:hover:not(.is-current){background:#e6f5eb;}
-.p6-workspace{font-size:calc(16px * var(--quiz-scale,1));max-width:1120px;}
+.p6-workspace{font-size:var(--practice-body-size,calc(16px * var(--quiz-scale,1)));max-width:1120px;}
 .p6-current-chapters{font-size:12px;color:#346b55;font-weight:750;padding:5px 9px;border-radius:9px;background:#ecf6ef;}
 #p6-paper-choice[hidden],#sidebar-paper6[hidden]{display:none!important;}
 /* Toolbar search field and floating references. */
@@ -302,6 +308,14 @@ body.library-drawer-open{overflow:hidden!important;}
 .periodic-modal{z-index:2147482600!important;}
 @media(max-width:600px){#learning-sidebar{width:min(92vw,370px)!important;max-width:min(92vw,370px)!important;}}
 @media(prefers-reduced-motion:reduce){#learning-sidebar{transition:none!important;}}
+
+/* Font-size controls apply consistently across all practice types. */
+.quiz {font-size:var(--practice-body-size,calc(16px * var(--quiz-scale,1)));}
+#question-title,#paper4-workspace #paper4-question-title,#paper6-workspace .p6-heading h2 {font-size:var(--practice-title-size,28px);}
+#paper4-workspace .paper4-block h3 {font-size:var(--practice-subheading-size,19px);}
+#quiz-layout #answer-options .answer,#paper4-workspace .paper4-input,#paper6-workspace .p6-notes textarea {font-size:var(--practice-answer-size,16px);}
+.quiz .feedback,#paper4-workspace .paper4-feedback,#paper4-workspace .paper4-feedback p,#paper4-workspace .paper4-answer {font-size:var(--practice-feedback-size,14px);}
+#quiz-layout button,#question-navigator .question-nav-item,#learning-sidebar .paper4-navitem,#paper4-workspace button,#paper4-workspace select,#paper6-workspace button,#paper6-workspace select {font-size:var(--practice-controls-size,14px);}
 /* Close is available in the drawer header; hide the floating launcher while open
    so it cannot obscure the final question-navigation buttons. */
 #toggle-navigator[aria-expanded="true"]{opacity:0!important;pointer-events:none!important;}

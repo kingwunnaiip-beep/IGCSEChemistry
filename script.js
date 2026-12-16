@@ -32,6 +32,22 @@
 		const resetTextButton = document.querySelector("#reset-text");
 		const textSizeValue = document.querySelector("#text-size-value");
 		const defaultTextScale = 1;
+		const fontSizeRoles = [
+			{ input: document.querySelector("#font-size-title"), output: document.querySelector("#font-size-title-value"), property: "--practice-title-size", base: 28 },
+			{ input: document.querySelector("#font-size-subheading"), output: document.querySelector("#font-size-subheading-value"), property: "--practice-subheading-size", base: 19 },
+			{ input: document.querySelector("#font-size-body"), output: document.querySelector("#font-size-body-value"), property: "--practice-body-size", base: 16 },
+			{ input: document.querySelector("#font-size-answer"), output: document.querySelector("#font-size-answer-value"), property: "--practice-answer-size", base: 16 },
+			{ input: document.querySelector("#font-size-feedback"), output: document.querySelector("#font-size-feedback-value"), property: "--practice-feedback-size", base: 14 },
+			{ input: document.querySelector("#font-size-controls"), output: document.querySelector("#font-size-controls-value"), property: "--practice-controls-size", base: 14 }
+		];
+		const fontSizeStorageKey = "chemistry-0620-practice-font-sizes-v1";
+		try {
+			const savedSizes = JSON.parse(localStorage.getItem(fontSizeStorageKey) || "{}");
+			fontSizeRoles.forEach(({input}) => {
+				const value = savedSizes[input?.id];
+				if (input && Number.isInteger(value) && value >= 75 && value <= 150) input.value = String(value);
+			});
+		} catch (_) {}
 		let textScale = defaultTextScale;
 		let currentQuestionIndex = 0;
 
@@ -334,10 +350,32 @@ function updateTextSize(){
  textSizeValue.textContent=`${Math.round(textScale*100)}%`;
  decreaseTextButton.disabled=textScale<=0.8;
  increaseTextButton.disabled=textScale>=2;
+ fontSizeRoles.forEach(({input,output,property,base})=>{
+  if(!input||!output)return;
+  const factor=Number(input.value)/100;
+  output.textContent=`${input.value}%`;
+  document.documentElement.style.setProperty(property,`${base*textScale*factor}px`);
+ });
+}
+function saveFontSizeSettings(){
+ const status=document.getElementById('font-size-save-status');
+ try{
+  const saved=Object.fromEntries(fontSizeRoles.filter(({input})=>input).map(({input})=>[input.id,Number(input.value)]));
+  localStorage.setItem(fontSizeStorageKey,JSON.stringify(saved));
+  if(status)status.textContent='Font sizes saved in this browser.';
+ }catch(_){
+  if(status)status.textContent='Font sizes applied for this visit; browser storage is unavailable.';
+ }
 }
 decreaseTextButton.addEventListener('click',()=>{textScale=Math.max(0.8,Math.round((textScale-0.1)*10)/10);updateTextSize();});
 increaseTextButton.addEventListener('click',()=>{textScale=Math.min(2,Math.round((textScale+0.1)*10)/10);updateTextSize();});
-resetTextButton.addEventListener('click',()=>{textScale=defaultTextScale;updateTextSize();});
+fontSizeRoles.forEach(({input})=>input?.addEventListener('input',()=>{updateTextSize();saveFontSizeSettings();}));
+resetTextButton.addEventListener('click',()=>{
+ textScale=defaultTextScale;
+ fontSizeRoles.forEach(({input})=>{if(input)input.value='100';});
+ updateTextSize();
+ saveFontSizeSettings();
+});
 (() => {
   const toggle=document.getElementById('font-settings-toggle');
   const panel=document.getElementById('font-settings-panel');
