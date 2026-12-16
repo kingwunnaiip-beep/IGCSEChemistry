@@ -178,7 +178,7 @@ Open `index.html` in a browser. All core figures work offline. `styles.css`, `sc
 - All controls are powered by filters.js. This script must load after script.js, paper41-data.js and paper4.js. No internet is needed for the core app.
 
 ### Sidebar update (2026-11-11)
-The shared Practice Library and paper/topic filters are in a collapsible sidebar; Paper 2 and Paper 4 use the same three-line menu button. Paper 2 navigation is five columns. The shared Text size adjustment (80–200%) works in both paper types. The transparent original logo appears as a low-opacity full-viewport watermark. interface.css and interface.js provide the new layout/behavior.
+The shared Practice Library and paper/topic filters are in a collapsible sidebar; Paper 2 and Paper 4 use the same three-line menu button. Paper 2 navigation is five columns. The shared Text size adjustment (80–200%) works in both paper types. Font settings offer built-in choices or a locally installed custom font name and are saved in this browser. The transparent original logo appears as a low-opacity full-viewport watermark. interface.css and interface.js provide the new layout/behavior.
 
 ## Added 0620/22/M/J/25 — Paper 2 Q241–280 (all 40 questions)
 - Original uploaded paper: source_papers/0620_s25_qp_22.pdf.
