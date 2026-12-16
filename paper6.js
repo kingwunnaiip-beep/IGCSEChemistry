@@ -9,7 +9,7 @@
   bank.forEach(p=>legacy.appendChild(new Option(p.label,p.code)));
   const notes=$('p6-notes'), nav=$('p6-sidebar-nav'), info=$('p6-sidebar-hint');
   let visible=[], cursor=0, saveTimer=0, msPageChoices=[], msPageIndex=0;
-  let filter={mode:'paper',value:bank[0].code};
+  let filter={mode:'paper',values:[bank[0].code]};
   let p6SearchTerm='';
   const chapters=window.CHEMISTRY_CHAPTERS||[];
   const key=(paper,page)=>'dr-king-wunna-0620-p6-notes-v1-'+paper.code.replaceAll('/','-')+'-page'+page.page;
@@ -86,16 +86,18 @@
     updateNav();
     window.dispatchEvent(new CustomEvent('chemistry-paper6-page-change',{detail:{paper:p.code,page:page.page}}));
   }
-  function applyFilter(mode,value){
+  function applyFilter(mode,values){
+    values=Array.isArray(values)&&values.length?values:['all'];
+    const all=values.includes('all');
     const old=selectedEntry(); const oldCode=old?bank[old.setIndex].code:null;
     const oldPage=old?bank[old.setIndex].qpPages[old.pageIndex].page:null;
     if(old)persist();
-    filter={mode,value};
+    filter={mode,values:[...values]};
     visible=[];
     bank.forEach((p,setIndex)=>{
-      if(mode==='paper'&&value!=='all'&&value!==p.code)return;
+      if(mode==='paper'&&!all&&!values.includes(p.code))return;
       p.qpPages.forEach((pg,pageIndex)=>{
-        if(mode==='topic'&&value!=='all'&&!(pg.chapterIds||[21]).some(id=>String(id)===String(value)))return;
+        if(mode==='topic'&&!all&&!(pg.chapterIds||[21]).some(id=>values.includes(String(id))))return;
         visible.push({setIndex,pageIndex});
       });
     });
@@ -116,8 +118,8 @@
   $('paper6-search')?.addEventListener('input',event=>{
     p6SearchTerm=event.target.value;
     const term=p6SearchTerm.trim().toLowerCase();
-    if(!term){applyFilter(filter.mode,filter.value);return;}
-    applyFilter(filter.mode,filter.value);
+    if(!term){applyFilter(filter.mode,filter.values);return;}
+    applyFilter(filter.mode,filter.values);
     visible=visible.filter(({setIndex,pageIndex})=>{
       const p=bank[setIndex],page=p.qpPages[pageIndex];
       const chapterNames=(page.chapterIds||[21]).map(id=>`Chapter ${id} ${chapters[id-1]?.title||''}`).join(' ');
@@ -142,8 +144,8 @@
     $('sidebar-paper6').hidden=!on6;
   });
   window.addEventListener('chemistry-filter-change',e=>{
-    const {type,mode,value}=e.detail||{};
-    if(type==='paper6')applyFilter(mode,value);
+    const {type,mode,value,values}=e.detail||{};
+    if(type==='paper6')applyFilter(mode,Array.isArray(values)&&values.length?values:[value||'all']);
   });
   // Avoid discarding work when moving to a page in another paper or chapter.
   function goto(pos){if(pos<0||pos>=visible.length)return;persist();cursor=pos;render();region.scrollIntoView({block:'start',behavior:'smooth'});}
@@ -152,9 +154,22 @@
   nav.addEventListener('click',e=>{const b=e.target.closest('[data-p6-pos]');if(b)goto(Number(b.dataset.p6Pos));});
   $('p6-ms-prev-page').addEventListener('click',()=>{msPageIndex=Math.max(0,msPageIndex-1);showMSPage();});
   $('p6-ms-next-page').addEventListener('click',()=>{msPageIndex=Math.min(msPageChoices.length-1,msPageIndex+1);showMSPage();});
+  $('p6-reset-notes')?.addEventListener('click',()=>{
+    const paper=selectedPaper();
+    if(!paper)return;
+    if(!window.confirm(`Reset all saved notes for ${paper.code}? This cannot be undone.`))return;
+    clearTimeout(saveTimer);
+    notes.value='';
+    try{
+      paper.qpPages.forEach(page=>localStorage.removeItem(key(paper,page)));
+      $('p6-save-status').textContent='Notes reset for this paper';
+    }catch(_){
+      $('p6-save-status').textContent='Notes cleared here · browser storage could not be cleared';
+    }
+  });
   notes.addEventListener('input',()=>{clearTimeout(saveTimer);$('p6-save-status').textContent='Saving…';saveTimer=setTimeout(persist,400);});
   window.addEventListener('pagehide',()=>{if(picker.value==='paper6'&&visible.length)persist();});
   const state=window.CHEMISTRY_FILTER_STATE;
-  if(state?.type==='paper6')applyFilter(state.mode,state.value);
-  else applyFilter('paper',bank[0].code);
+  if(state?.type==='paper6')applyFilter(state.mode,Array.isArray(state.values)&&state.values.length?state.values:[state.value||'all']);
+  else applyFilter('paper',[bank[0].code]);
 })();

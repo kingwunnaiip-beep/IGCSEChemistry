@@ -413,12 +413,14 @@ skipQuestionButton.addEventListener('click',()=>{
  renderQuestion();questionTitle.focus();
 });
 window.addEventListener('chemistry-filter-change',event=>{
-  const {type,mode,value}=event.detail||{};
+  const {type,mode,value,values:filterValues}=event.detail||{};
   if(type!=='paper2') return;
+  const values=Array.isArray(filterValues)&&filterValues.length?filterValues:[value||'all'];
+  const all=values.includes('all');
   p2LibraryIndexes=questions.map((q,i)=>({q,i})).filter(({q})=>{
-    if(value==='all')return true;
-    if(mode==='paper')return (q.sourcePaper||'0620/22/F/M/26')===value;
-    return window.chemistryHasChapter?.(q,value);
+    if(all)return true;
+    if(mode==='paper')return values.includes(q.sourcePaper||'0620/22/F/M/26');
+    return values.some(chapter=>window.chemistryHasChapter?.(q,chapter));
   }).map(x=>x.i);
   applyP2Search();
 });

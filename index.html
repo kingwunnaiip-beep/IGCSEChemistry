@@ -37,7 +37,7 @@
 <output aria-live="polite" id="text-size-value">100%</output>
 <button aria-label="Increase quiz text size" id="increase-text" type="button">A+</button>
 <button id="reset-text" type="button">Reset</button>
-</div><button aria-label="Turn answer sounds off" aria-pressed="true" class="sound-toggle" id="sound-toggle" type="button">Sound: On</button></section><div class="sidebar-questions-section" id="sidebar-paper2"><h3>Paper 2 · Questions</h3><div class="p2-progress-actions"><span id="paper2-save-status" role="status" aria-live="polite">Autosave on</span><button id="paper2-reset-progress" type="button">Reset saved progress</button></div><aside aria-label="Question navigator" class="question-navigator" id="question-navigator">
+</div><button aria-label="Turn answer sounds off" aria-pressed="true" class="sound-toggle" id="sound-toggle" type="button">Sound: On</button></section><div class="sidebar-questions-section" id="sidebar-paper2"><h3>Paper 2 · Questions</h3><div class="p2-progress-actions"><span id="paper2-save-status" role="status" aria-live="polite">Autosave on</span><button id="paper2-reset-progress" title="Clear saved answers for the current Paper 2 selection" type="button">Reset this selection</button></div><aside aria-label="Question navigator" class="question-navigator" id="question-navigator">
 
 
 <nav aria-label="Quiz questions" tabindex="0">
@@ -54,7 +54,7 @@
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
 </button><div class="learning-toolbar-copy"><strong>Practice Library</strong><span id="toolbar-filter-summary">Browse by paper or textbook chapter</span></div><div aria-label="Practice question filters and search" class="learning-toolbar-tools" role="group"><div class="toolbar-filter-controls">
 <div class="filter-field filter-mode-field"><label for="filter-mode">Browse</label><select aria-label="Browse by paper or textbook chapter" id="filter-mode"><option value="paper">By Paper</option><option value="topic">By Chapter</option></select></div>
-<div class="filter-field filter-value-field"><label for="filter-value" id="filter-value-label">Past paper</label><select aria-label="Choose a past paper" id="filter-value"><option value="all">All papers</option></select></div>
+<div class="filter-field filter-value-field"><span id="filter-value-label">Past paper</span><details class="filter-value-menu" id="filter-value-menu"><summary aria-describedby="filter-value-help" aria-label="Choose one or more past papers" id="filter-value-summary">All papers</summary><div aria-labelledby="filter-value-label" class="filter-value-options" id="filter-value-options"></div><span class="visually-hidden" id="filter-value-help">Select any number of papers or chapters; the All option is exclusive.</span></details></div>
 </div><div class="toolbar-search-field" id="toolbar-paper2-search"><label class="visually-hidden" for="paper2-search">Search Paper 2 questions</label><input id="paper2-search" class="library-search" type="search" placeholder="Search Paper 2 questions..." autocomplete="off"/></div><div class="toolbar-search-field" hidden id="toolbar-paper4-search"><label class="visually-hidden" for="paper4-search">Search Paper 4 questions</label><input id="paper4-search" class="library-search" type="search" placeholder="Search Paper 4 questions..." autocomplete="off"/></div><div class="toolbar-search-field" hidden id="toolbar-paper6-search"><label class="visually-hidden" for="paper6-search">Search Paper 6 questions</label><input id="paper6-search" class="library-search" type="search" placeholder="Search Paper 6 questions..." autocomplete="off"/></div></div></div>
 
 <div class="quiz-layout sidebar-quiz-layout" id="quiz-layout">
@@ -109,7 +109,7 @@
 <div class="paper4-tags"><span id="paper4-code-tag">0620/42/M/J/26</span><span>Full paper: 80 marks</span><span>1 hour 15 minutes</span><span id="paper4-questiontag">Complete practice · Q1–6 · 80 marks</span></div>
 <p class="paper4-help" id="paper4-source-note">Practice prompts are adapted from the original paper. <a href="https://www.scribd.com/document/1078434531/0620-s26-qp-42" rel="noopener noreferrer" target="_blank">View original question paper</a> · <a href="https://www.papersdaddy.com/cambridge/igcse/chemistry-0620/2026-may-june/0620_s26_ms_42.pdf" rel="noopener noreferrer" target="_blank">View mark scheme</a></p>
 </div>
-<div class="paper4-scorebar"><span class="paper4-score" id="paper4-score">Paper 4 progress: 0/6 questions checked</span><span class="p4-autosave-indicator" id="paper4-save-status" role="status" aria-live="polite">Autosave on · this browser</span><button class="paper4-periodic" id="paper4-periodic" type="button">Periodic Table</button></div>
+<div class="paper4-scorebar"><span class="paper4-score" id="paper4-score">Paper 4 progress: 0/6 questions checked</span><span class="p4-autosave-indicator" id="paper4-save-status" role="status" aria-live="polite">Autosave on · this browser</span><button id="paper4-reset-progress" type="button">Reset this paper</button><button class="paper4-periodic" id="paper4-periodic" type="button">Periodic Table</button></div>
 <section aria-label="Current Paper 4 question" class="paper4-panel">
 <div class="paper4-head"><span id="paper4-position">Question 1 of 6 available</span><span id="paper4-topic">Group I and Group VII</span><span class="paper4-chapter-chip" id="paper4-chapter-tag">Chapter 13 · The Periodic Table</span><span id="paper4-marks">6 marks</span></div>
 <h2 id="paper4-question-title" tabindex="-1">Question 1</h2>
@@ -139,7 +139,7 @@
   <p><a id="p6-qp-link" target="_blank" rel="noopener noreferrer">Open exact original QP page</a></p></div>
   <div class="p6-notes"><label for="p6-notes">Your practical observations and calculations</label>
     <textarea id="p6-notes" spellcheck="false" placeholder="Write your method, readings, calculations and conclusions here..."></textarea>
-    <small id="p6-save-status" aria-live="polite">Notes autosave locally</small></div>
+    <div class="p6-notes-actions"><small id="p6-save-status" aria-live="polite">Notes autosave locally</small><button type="button" id="p6-reset-notes">Reset this paper's notes</button></div></div>
   <details class="p6-ms" id="p6-ms-details"><summary>Reveal official mark scheme</summary>
     <p id="p6-ms-ref"></p>
     <img id="p6-ms-image" alt="Original Cambridge mark-scheme page" loading="lazy" />

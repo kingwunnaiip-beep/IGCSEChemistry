@@ -4,10 +4,12 @@
   const $ = id => document.getElementById(id);
   const paperSelect = $('paper-select');
   const modeSelect = $('filter-mode');
-  const valueSelect = $('filter-value');
+  const valueMenu = $('filter-value-menu');
+  const valueSummary = $('filter-value-summary');
+  const valueOptions = $('filter-value-options');
   const valueLabel = $('filter-value-label');
   const summary = $('filter-summary');
-  if (!paperSelect || !modeSelect || !valueSelect) return;
+  if (!paperSelect || !modeSelect || !valueMenu || !valueSummary || !valueOptions) return;
 
   const GROUPS = (window.CHEMISTRY_CHAPTERS || []).map(c => [String(c.id), `Chapter ${c.id} · ${c.title}`, c.page]);
   window.CHEMISTRY_TOPIC_GROUPS = GROUPS;  // Backwards-compatible public name
@@ -21,7 +23,11 @@
   const paper6 = window.CHEMISTRY_P6_PAPERS || [];
   const p6Pages = paper6.flatMap(p=>p.qpPages.map(page=>({code:p.code,page:page.page,question:page.question,chapterIds:page.chapterIds||[21]})));
   window.CHEMISTRY_P6_PAGES=p6Pages;
-  let selection = {paper2:{mode:'paper',paper:'all',topic:'all'},paper4:{mode:'paper',paper:'paper41',topic:'all'},paper6:{mode:'paper',paper:paper6[0]?.code||'all',topic:'all'}};
+  let selection = {
+    paper2:{mode:'paper',paper:['all'],topic:['all']},
+    paper4:{mode:'paper',paper:['paper41'],topic:['all']},
+    paper6:{mode:'paper',paper:[paper6[0]?.code||'all'],topic:['all']}
+  };
   function getType() {return paperSelect.value==='paper6'?'paper6':paperSelect.value==='paper4'?'paper4':'paper2';}
   const paperPattern = /^0620\/(\d{2})\/(F\/M|M\/J|O\/N)\/(\d{2})$/;
   const sessionRank = {'F/M':0,'M/J':1,'O/N':2};
@@ -89,59 +95,93 @@
     return [{value:'all',label:`All papers (${paper2.length})`},
       ...codes.map(code=>({value:code,label:`${niceName(code)} · ${counts[code]} questions`,year:paperInfo(code)?.year}))];
   }
+  function updateSelectionSummary(choices,selected) {
+    const selectedChoices=choices.filter(choice=>selected.has(choice.value));
+    const all=selected.has('all');
+    const menuText=all ? selectedChoices[0]?.label : selectedChoices.length===1
+      ? selectedChoices[0].label.replace(/\s*·\s*p\.\d+.*$/, '').replace(/\s*·\s*\d+ (?:questions|pages).*$/, '')
+      : `${selectedChoices.length} selected`;
+    valueSummary.textContent=menuText||'Choose selections';
+    const mode=selection[getType()].mode;
+    valueSummary.setAttribute('aria-label',`${mode==='topic'?'Choose textbook chapters':'Choose past papers'}: ${menuText||'no selection'}`);
+  }
   function updateControls() {
     const type=getType(), s=selection[type];
     modeSelect.value=s.mode;
     valueLabel.textContent=s.mode==='topic'?'Textbook chapter':'Past paper';
     const choices=optionsFor(type,s.mode);
-    const requested=s[s.mode];
+    const available=new Set(choices.map(choice=>choice.value));
+    let selected=s[s.mode].filter(value=>available.has(value));
+    if(selected.includes('all'))selected=['all'];
+    if(!selected.length)selected=[choices[0].value];
+    s[s.mode]=selected;
+    const selectedSet=new Set(selected);
     const nodes=[];
-    let yearGroup=null, lastYear=null;
+    let lastYear=null;
     for(const choice of choices){
-      if(s.mode==='paper' && choice.year){
-        if(choice.year!==lastYear){
-          yearGroup=document.createElement('optgroup');
-          yearGroup.label=String(choice.year);
-          nodes.push(yearGroup);
+      if(s.mode==='paper' && choice.year && choice.year!==lastYear){
+          const yearHeading=document.createElement('span');
+          yearHeading.className='filter-choice-year';
+          yearHeading.textContent=String(choice.year);
+          nodes.push(yearHeading);
           lastYear=choice.year;
-        }
-        yearGroup.appendChild(new Option(choice.label,choice.value));
-      }else{
-        nodes.push(new Option(choice.label,choice.value));
       }
+      const label=document.createElement('label');
+      label.className='filter-choice';
+      const input=document.createElement('input');
+      input.type='checkbox';
+      input.value=choice.value;
+      input.checked=selectedSet.has(choice.value);
+      label.append(input,document.createTextNode(choice.label));
+      nodes.push(label);
     }
-    valueSelect.replaceChildren(...nodes);
-    valueSelect.value=choices.some(o=>o.value===requested)?requested:choices[0].value;
-    s[s.mode]=valueSelect.value;
-    valueSelect.setAttribute('aria-label',s.mode==='topic'?'Choose a textbook chapter':'Choose a past paper');
+    valueOptions.replaceChildren(...nodes);
+    updateSelectionSummary(choices,selectedSet);
   }
   function announce() {
     const type=getType(), s=selection[type];
-    const mode=s.mode, value=s[mode];
-    const title=valueSelect.options[valueSelect.selectedIndex]?.textContent?.replace(/\s*\(\d+\)$/, '')||'All';
+    const mode=s.mode, values=s[mode], all=values.includes('all');
+    const selectedChoices=optionsFor(type,mode).filter(choice=>values.includes(choice.value));
+    const title=all?selectedChoices[0]?.label||'All':`${values.length} selected`;
+    const matchesPaper=(paper)=>all||values.includes(paper);
+    const matchesTopic=(item)=>all||(item.chapterIds||[item.chapterId]).some(id=>values.includes(String(id)));
     let count=0, descriptor='questions';
     if(type==='paper6'){
-      count=p6Pages.filter(pg=>value==='all'||(mode==='paper'?pg.code===value:pg.chapterIds?.some(id=>String(id)===String(value)))).length;
+      count=p6Pages.filter(pg=>mode==='paper'?matchesPaper(pg.code):matchesTopic(pg)).length;
       descriptor='practical pages';
     }else if(type==='paper4'){
       const parts=window.CHEMISTRY_P4_PART_SOURCES||{};
-      count=Object.entries(parts).reduce((sum,[paper,entries])=>sum+Object.values(entries).filter(part=>(value==='all'||(mode==='paper'?paper===value:part.chapterIds?.some(id=>String(id)===String(value))))).length,0);
+      count=Object.entries(parts).reduce((sum,[paper,entries])=>sum+Object.values(entries).filter(part=>mode==='paper'?matchesPaper(paper):matchesTopic(part)).length,0);
       descriptor='individual subquestions';
     }else{
-      count=paper2.filter(q=>value==='all'||(mode==='paper'?q.sourcePaper===value:window.chemistryHasChapter(q,value))).length;
+      count=paper2.filter(q=>mode==='paper'?matchesPaper(q.sourcePaper):matchesTopic(q)).length;
       descriptor='MCQs';
     }
     summary.textContent=`${count} ${descriptor} · ${title}`;
-    window.CHEMISTRY_FILTER_STATE={type,mode,value};
-    window.dispatchEvent(new CustomEvent('chemistry-filter-change',{detail:{type,mode,value}}));
+    const value=values.length===1?values[0]:null;
+    window.CHEMISTRY_FILTER_STATE={type,mode,value,values:[...values]};
+    window.dispatchEvent(new CustomEvent('chemistry-filter-change',{detail:{type,mode,value,values:[...values]}}));
   }
   paperSelect.addEventListener('change',()=>{updateControls();announce()});
   modeSelect.addEventListener('change',()=>{
     const s=selection[getType()];s.mode=modeSelect.value;
     updateControls();announce();
   });
-  valueSelect.addEventListener('change',()=>{
-    const s=selection[getType()];s[s.mode]=valueSelect.value;announce();
+  valueOptions.addEventListener('change',event=>{
+    if(!event.target.matches('input[type="checkbox"]'))return;
+    const s=selection[getType()];
+    const checked=[...valueOptions.querySelectorAll('input:checked')].map(input=>input.value);
+    if(event.target.value==='all'&&event.target.checked)s[s.mode]=['all'];
+    else {
+      s[s.mode]=checked.filter(value=>value!=='all');
+      if(!s[s.mode].length)s[s.mode]=['all'];
+    }
+    const selectedSet=new Set(s[s.mode]);
+    valueOptions.querySelectorAll('input[type="checkbox"]').forEach(input=>{input.checked=selectedSet.has(input.value);});
+    updateSelectionSummary(optionsFor(getType(),s.mode),selectedSet);
+    announce();
   });
+  document.addEventListener('click',event=>{if(!valueMenu.contains(event.target))valueMenu.open=false;});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&valueMenu.open){valueMenu.open=false;valueSummary.focus();}});
   updateControls();announce();
 })();

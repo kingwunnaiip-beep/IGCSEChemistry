@@ -39,7 +39,8 @@ Added Cambridge 0620/21, 22 and 23 October/November 2024 papers (120 multiple ch
 ## Current release: textbook chapter filter (November 2026)
 
 - **600 Paper 2 MCQs** across **15 source papers** and **11 Paper 4 sets** with **67 structured questions**.
-- Select **Browse → By Chapter** to filter the 22 chapters of *Cambridge IGCSE Chemistry Coursebook, Fifth Edition*.
+- Select **Browse → By Chapter** to choose multiple chapters at once, or **By Paper** to combine past papers in one practice session. The **All** option is exclusive.
+- Use the reset action in each paper workspace to clear saved progress for the current Paper 2 selection, Paper 4 paper, or Paper 6 paper's notes.
 - All printed chapter starting pages are listed in the chapter table at the end of this file.
 - Paper 4 questions may be listed under more than one chapter when their subparts mix topics.
 - Historical sections below are the development changelog and contain earlier question totals.

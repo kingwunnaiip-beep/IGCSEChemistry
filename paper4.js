@@ -939,7 +939,7 @@
   let visibleP4Entries = paper41Bank.flatMap((q,index)=>q.blocks.flatMap(b=>b.parts.map(part=>({paper:'paper41',index,partId:part.id}))));
   let activePartId=visibleP4Entries[0]?.partId;
   let visibleP4Position = 0;
-  let currentFilter = {mode:'paper',value:'paper41'};
+  let currentFilter = {mode:'paper',values:['paper41']};
   function bankFor(paper){if(extraBanks[paper])return extraBanks[paper];return paper==='paper41'?paper41Bank:paper==='paper43'?paper43Bank:paper==='paper42fm'?paper42fmBank:paper==='paper42fm25'?paper42fm25Bank:paper==='paper41on24'?paper41on24Bank:paper==='paper41on25'?paper41on25Bank:paper==='paper42on25'?paper42on25Bank:paper==='paper43on25'?paper43on25Bank:paper==='paper41mj25'?paper41mj25Bank:paper==='paper42mj25'?paper42mj25Bank:paper==='paper43mj25'?paper43mj25Bank:paper42Bank;}
   function paperDisplay(paper){const m=window.CHEMISTRY_PAPER4_ADDITION_META?.[paper];if(m)return m.display;return paper==='paper42fm'?'42 · Feb/Mar 2026':paper==='paper42fm25'?'42 · Feb/Mar 2025':paper==='paper41on24'?'41 · Oct/Nov 2024':paper==='paper41on25'?'41 · Oct/Nov 2025':paper==='paper42on25'?'42 · Oct/Nov 2025':paper==='paper43on25'?'43 · Oct/Nov 2025':paper==='paper41mj25'?'41 · May/June 2025':paper==='paper42mj25'?'42 · May/June 2025':paper==='paper43mj25'?'43 · May/June 2025':paper.slice(-2)+' · May/June 2026';}
   function paperCode(paper){const m=window.CHEMISTRY_PAPER4_ADDITION_META?.[paper];if(m)return m.id;return paper==='paper42fm'?'0620/42/F/M/26':paper==='paper42fm25'?'0620/42/F/M/25':paper==='paper41on24'?'0620/41/O/N/24':paper==='paper41on25'?'0620/41/O/N/25':paper==='paper42on25'?'0620/42/O/N/25':paper==='paper43on25'?'0620/43/O/N/25':paper==='paper41mj25'?'0620/41/M/J/25':paper==='paper42mj25'?'0620/42/M/J/25':paper==='paper43mj25'?'0620/43/M/J/25':'0620/'+paper.slice(-2)+'/M/J/26';}
@@ -958,15 +958,17 @@
   function findPart(entry){return getParts(bankFor(entry.paper)[entry.index]).find(p=>p.id===entry.partId);}
   function partSource(paper,id){return window.CHEMISTRY_P4_PART_SOURCES?.[paper]?.[id]||null;}
   function partChapters(paper,id){return partSource(paper,id)?.chapterIds||[];}
-  function filterP4(mode,value){
-    currentFilter={mode,value};
+  function filterP4(mode,values){
+    values=Array.isArray(values)&&values.length?values:['all'];
+    const all=values.includes('all');
+    currentFilter={mode,values:[...values]};
     const old=visibleP4Entries[visibleP4Position];
     let libraryEntries=[];
     for(const paper of ['paper41','paper42','paper43','paper42fm','paper42fm25','paper41on24','paper41on25','paper42on25','paper43on25','paper41mj25','paper42mj25','paper43mj25',...Object.keys(extraBanks)]){
-      if(mode==='paper' && value!=='all' && value!==paper)continue;
+      if(mode==='paper' && !all && !values.includes(paper))continue;
       bankFor(paper).forEach((q,index)=>{
         getParts(q).forEach(part=>{
-          if(mode==='topic' && value!=='all' && !partChapters(paper,part.id).some(id=>String(id)===String(value)))return;
+          if(mode==='topic' && !all && !partChapters(paper,part.id).some(id=>values.includes(String(id))))return;
           libraryEntries.push({paper,index,partId:part.id});
         });
       });
@@ -1348,8 +1350,24 @@
   }
   paperSelect.addEventListener('change',()=>showPaper(paperSelect.value));
   window.addEventListener('chemistry-filter-change',event=>{
-    const {type,mode,value}=event.detail||{};
-    if(type==='paper4')filterP4(mode,value);
+    const {type,mode,value,values}=event.detail||{};
+    if(type==='paper4')filterP4(mode,Array.isArray(values)&&values.length?values:[value||'all']);
+  });
+  $('paper4-reset-progress')?.addEventListener('click',()=>{
+    const paper=activePaper;
+    if(!window.confirm(`Reset all saved answers and marking progress for ${paperCode(paper)}? This cannot be undone.`))return;
+    let storageReset=true;
+    stateForBank[paper].forEach((_,index)=>{
+      const key=p4StoreKey(paper,index);
+      if(pendingSaves.has(key)){
+        clearTimeout(pendingSaves.get(key));
+        pendingSaves.delete(key);
+      }
+      stateForBank[paper][index]={values:{},checked:false,checkedParts:{},awards:{}};
+      try{localStorage.removeItem(key);}catch(_){storageReset=false;}
+    });
+    p4StorageStatus(storageReset&&p4StorageOK?'Progress reset for this paper':storageReset?'Progress reset for this paper in this tab':'Progress reset here · browser storage could not be cleared');
+    render();
   });
   $('paper4-search')?.addEventListener('input',event=>{
     p4SearchTerm=event.target.value;
